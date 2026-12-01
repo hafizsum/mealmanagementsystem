@@ -115,10 +115,21 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .dpl{margin-top:10px}.dpl>b{display:block;margin-bottom:4px}
 @keyframes dpu{from{transform:translateY(40px);opacity:.6}to{transform:none;opacity:1}}@keyframes dpf{from{opacity:0}to{opacity:1}}
 @media(min-width:720px){.dpo{align-items:center}.dps{border-radius:22px}}
+.rk{padding:14px}.rkr{display:flex;align-items:center;gap:10px;padding:10px 8px;border-top:1px solid var(--bd);border-radius:12px}.rkr.me{background:rgba(15,123,79,.09)}
+.rkn{flex:none;width:34px;text-align:center;font-size:22px;font-weight:700}.rkb{flex:1;min-width:0}.rkb>b{overflow-wrap:anywhere}
+.rkbar{height:8px;background:var(--bd);border-radius:99px;overflow:hidden;margin:6px 0}.rkbar i{display:block;height:100%;background:linear-gradient(90deg,#1a9b62,#0f7b4f);border-radius:99px}
+.rks{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mut)}.rkt{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.rkt span{font-size:11px;font-weight:700;background:rgba(37,99,235,.12);color:#2563eb;border-radius:99px;padding:2px 8px}
+.rksc{flex:none;text-align:center}.rksc b{display:block;font-size:22px;color:var(--ac);line-height:1}.rksc span{font-size:10px;color:var(--mut)}
+.rkd{margin-top:8px}.rkd summary{cursor:pointer;color:var(--ac);font-size:13px}
+.hbs{margin-top:8px}.hb{display:grid;grid-template-columns:minmax(60px,22%) 1fr auto;gap:8px;align-items:center;padding:5px 0;font-size:13px}.hb>div{height:12px;background:var(--bd);border-radius:99px;overflow:hidden}.hb i{display:block;height:100%;background:#2563eb;border-radius:99px}.hb b{font-variant-numeric:tabular-nums}.hb span{overflow-wrap:anywhere}
+.dn{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:10px}.dnc{flex:none;width:130px;height:130px;border-radius:50%;position:relative}.dnc::after{content:"";position:absolute;inset:26px;background:var(--card);border-radius:50%}.dnc span{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:var(--ac)}.dnc small{font-size:10px;color:var(--mut);font-weight:400}
+.dnl{flex:1;min-width:150px;font-size:13px}.dnl div{display:flex;align-items:center;gap:6px;padding:3px 0}.dnl i{width:10px;height:10px;border-radius:3px;flex:none}.dnl b{margin-left:auto}
+.dbs{display:flex;align-items:flex-end;gap:2px;height:110px;margin-top:10px;padding-bottom:16px}.db2{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative;min-width:0}.db2 i{display:block;width:100%;background:#2563eb;border-radius:3px 3px 0 0;min-height:1px}.db2 span{position:absolute;bottom:-15px;font-size:9px;color:var(--mut)}
+.uk{width:auto;max-width:50%;margin:0;padding:8px}
 </style></head><body><div class="w" id="app"></div><div class="cp">© Md. Hafizur Rahman</div>
 <script>
 // ===== CONFIG: paste your Firebase values here =====
-const CFG={key:"AIzaSyAZ-DqSWPH_m_glSl9PlkQ-9nmroteMoLI",db:"https://calm-oxide-442412-d1-default-rtdb.firebaseio.com"};
+const CFG={key:"AIzaSyAZ-DqSWPH_m_glSl9PlkQ-9nmroteMoLI",db:"https://calm-oxide-442412-d1-default-rtdb.firebaseio.com",mess:"Xbzkf9F53haIUndwxuqWimqFYH73"};
 const $=i=>document.getElementById(i),A=$("app");
 const toast=(m,c)=>{let e=$("ts");if(!e){e=document.createElement("div");e.id="ts";e.style.cssText="position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));background:#c0392b;color:#fff;padding:12px;border-radius:10px;z-index:9;text-align:center";document.body.appendChild(e)}e.textContent=m;e.style.background=c||"#c0392b";e.style.display="block";clearTimeout(e.t);e.t=setTimeout(()=>e.style.display="none",4000)};
 window.alert=toast;
@@ -127,7 +138,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const f=n=>Math.round(n*100)/100,uid=()=>Date.now()+Math.random();
 const lget=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},lset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const clean=s=>String(s).replace(/[.$#\[\]\/]/g,"").trim();
-const norm=d=>Object.assign({name:"Our Mess",mem:[],meals:{},bz:[],dp:[],cm:{},rent:{},net:{}},d);
+const norm=d=>Object.assign({name:"Our Mess",mem:[],meals:{},bz:[],dp:[],cm:{},rent:{},net:{},dict:{}},d);
 let S=null,PD=[],sess=lget("mhs"),idt=null,exp=0,MEM=false,tab="m",date=today(),mon=today().slice(0,7),lk=null,tmr=null;
 const AUTH="https://identitytoolkit.googleapis.com/v1/accounts:";
 async function post(url,body,form){const r=await fetch(url,{method:"POST",headers:{"Content-Type":form?"application/x-www-form-urlencoded":"application/json"},body:form?body:JSON.stringify(body)});const j=await r.json();if(j.error)throw new Error(j.error.message||j.error);return j}
@@ -140,6 +151,7 @@ const save=()=>{lset("mh3",S);clearTimeout(tmr);setSt("Saving…");tmr=setTimeou
 const loadPend=async()=>{const o=await db("GET","mess/"+sess.uid+"/pending")||{},old=Date.now()-45*864e5;PD=[];for(const k of Object.keys(o)){const v=o[k];if(v.s){if((v.at||0)<old)db("DELETE","mess/"+sess.uid+"/pending/"+k).catch(()=>{})}else PD.push(Object.assign({k},v))}};
 async function cleanReq(x){try{if(x.pk){await db("DELETE","mess/"+sess.uid+"/pending/"+x.pk);return}
 const o=await db("GET","mess/"+sess.uid+"/pending")||{};for(const k in o){const v=o[k];if(v.s=="approved"&&v.u==x.b&&String(v.d)==String(x.d)&&+v.a==+x.a&&(v.n||"")==(x.n||""))await db("DELETE","mess/"+sess.uid+"/pending/"+k)}}catch(e){}}
+const memLink=m=>{const o=location.origin,root=/^\/(index\.html)?$/.test(location.pathname);return CFG.mess&&sess&&CFG.mess===sess.uid&&root&&o.startsWith("http")?o+"/"+encodeURIComponent(m):location.href.split("#")[0]+"#v="+sess.uid+"~"+encodeURIComponent(m)};
 const wa=n=>{n=String(n||"").replace(/\D/g,"");return n[0]=="0"?"88"+n:n};
 const bkText=()=>JSON.stringify(S);
 function dlBackup(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([bkText()],{type:"application/json"}));a.download="mess-backup-"+today()+".json";document.body.appendChild(a);a.click();a.remove();toast("Backup file downloaded","#0f7b4f")}
@@ -157,6 +169,49 @@ document.title=(PD.length?"("+PD.length+") ":"")+"Meal Management System";badge(
 function rr(x,a,b,w,h,r,fill){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath();x.fillStyle=fill;x.fill()}
 function fit(x,t,w){while(t.length>1&&x.measureText(t).width>w)t=t.slice(0,-2)+"…";return t}
 const m2=n=>"৳"+Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const mk=(w,p,b)=>new RegExp("(^|[^a-z])(?:(?:"+w+")(?![a-z])"+(p?"|(?:"+p+")":"")+")|"+b,"i");
+const FG={fish:["Fish","🐟",4,"#0891b2"],meat:["Meat & poultry","🍗",3,"#dc2626"],egg:["Eggs","🥚",3,"#f59e0b"],dairy:["Dairy","🥛",3,"#60a5fa"],lentil:["Dal & pulses","🫘",3,"#a16207"],veg:["Vegetables","🥬",2,"#16a34a"],fruit:["Fruits","🍎",3,"#ec4899"],staple:["Rice, flour & potato","🍚",1,"#8b5cf6"],oil:["Oil & fat","🛢️",.25,"#ca8a04"],spice:["Spices","🌶️",.25,"#ea580c"],junk:["Junk & sweets","🍟",-3,"#6b7280"],home:["Not food","🧴",0,"#94a3b8"]};
+const FR=[["home",mk("gas|rin|vim|tissue|soap|kata|van|bag|coil|bulb|paste|brush|mask","detergent|cylinder|toothpaste|shampoo|polythene|mosquito|candle|harpic|colin|bleach|sanitizer|battery|katai|cutting|rickshaw|delivery|transport|vara|bhara|coolie|surf|saban|sabun|match|batti","সাবান|ডিটারজেন্ট|গ্যাস|টিস্যু|মোমবাতি|ভাড়া")],
+["junk",mk("chips|chip|cola|coke|pepsi|cake|puri|cookies|wafer","biscuit|sprite|fanta|drink|noodle|maggi|instant|chocolate|candy|toffee|pastry|burger|pizza|fuchka|chotpoti|samosa|singara|fastfood|fast food|kfc|icecream|ice cream|chanachur|nimki|achar|pickle|sweets|mishti|rasgulla|sondesh|jilapi|jalebi|energy|juice","বিস্কুট|চিপস|কোলা|কোক|পেপসি|ড্রিংক|নুডলস|চকলেট|কেক|বার্গার|পিজা|ফুচকা|সমুচা|সিঙ্গারা|আইসক্রিম|মিষ্টি|চানাচুর|আচার")],
+["fish",mk("mas|rui|koi|bata|poa|taki|tuna","mach|ilish|hilsa|katla|pangas|tilapia|telapia|magur|shing|singi|chingri|prawn|shrimp|sardine|shutki|pabda|boal|chitol|mrigel|tengra|kachki|puti|mola|dhela|bhetki|rupchanda|loitta|fish|silver","মাছ|ইলিশ|রুই|কাতলা|পাঙ্গাস|তেলাপিয়া|চিংড়ি|কই|শিং|মাগুর|শুটকি")],
+["meat",mk("beef|goat|liver|brain|bone|paya","mangs|manso|gosht|goshto|mutton|khasi|chagol|gorur|kabab|kolija|murgi|chicken|broiler|sonali|duck|hash|kobutor|pigeon|turkey|nehari","মাংস|গরু|খাসি|ছাগল|গোশত|গোস্ত|কলিজা|মুরগি|মুরগী|হাঁস|চিকেন|ব্রয়লার|সোনালী")],
+["egg",mk("dim|egg|eggs|anda","dimer","ডিম")],
+["dairy",mk("doi|dahi|milk|laban","dudh|yogurt|yoghurt|paneer|cheese|chhana|cream|milkvita|dano","দুধ|দই|পনির|ছানা")],
+["lentil",mk("dal|daal|dhal|mug|moog|boot|chola|chana|soya|rajma","masur|mosur|moong|mung|khesari|soybean|soyabean|chickpea|lentil|pulses|anchor","ডাল|মসুর|মুগ|ছোলা|বুট|সয়াবিন|খেসারি")],
+["veg",mk("veg|begun|lau|lao|pui|data|shim|thor|thot|mula|mulo|corn|beet|peas|sag","shobji|sobji|sabji|sabzi|vegetable|brinjal|eggplant|kumra|kumro|pumpkin|potol|kochu|kachu|palong|palak|shak|saag|tomato|tometo|gajor|carrot|fulkopi|phulkopi|cauliflower|badhakopi|bandhakopi|cabbage|dherosh|okra|korola|karola|jhinga|chichinga|shosha|cucumber|kachakola|kacha kola|kachkola|borboti|barbati|capsicum|kakrol|kankrol|beetroot|lettuce|broccoli|bhutta|matar|beans|bean|mishti kumra|helencha|kalmi|puishak|enchor|mocha|lalshak|sobuj","সবজি|শাক|বেগুন|লাউ|কুমড়া|পটল|শিম|কচু|পালং|টমেটো|গাজর|ফুলকপি|বাঁধাকপি|মুলা|ঢেঁড়স|করলা|ঝিঙ্গা|শসা|বরবটি|মটর")],
+["fruit",mk("fol|fal|kola|apel|aam|angur|kul|boroi|lebu|nebu|anar|pepe|lichu","fruit|banana|apple|mausumi|mosambi|komola|orange|peyara|guava|mango|anaras|pineapple|tormuj|watermelon|bangi|papaya|litchi|jambura|pomelo|grape|khejur|dates|dalim|pomegranate|kamranga|jamrul|amra|narikel|coconut|sofeda|lemon|kagoji|berry|strawberry|kiwi|nashpati|pear|amlaki","ফল|কলা|আপেল|মাল্টা|মৌসুমি|কমলা|পেয়ারা|আম|আনারস|তরমুজ|পেঁপে|লিচু|আঙ্গুর|খেজুর|ডালিম|লেবু")],
+["staple",mk("chal|chaal|rice|atta|ata|flour|alu|aloo|roti|ruti|suji|chira|muri|pau|bread|oats|khoi|besan|polao|baji|paratha","potato|moida|maida|semolina|pauruti|cornflakes|cereal|bagharkhani|chire|puffed","চাল|আটা|ময়দা|রুটি|সুজি|চিড়া|মুড়ি|পাউরুটি|আলু|ভাত")],
+["oil",mk("tel|oil|ghee|dalda|butter","sorishar|margarine|makhon|ghi","তেল|ঘি|মাখন")],
+["spice",mk("ada|nun|lobon|chini|gur|methi|mint|salt|sugar|sauce|vinegar|jira|zira|cumin|holud|haldi|masala|moshla|mosla|peyaj|piaj|onion|rosun|roshun|garlic|ginger|elach|morich|mrich|chili|chilli|dhonia|dhania|coriander|tejpata","turmeric|darchini|cinnamon|labongo|clove|panchforon|panch foron|kalojira|kalijira|sorisha|mustard|tetul|tamarind|pudina|dhonepata|jaifol|joyitri|ketchup|cardamom|bayleaf|bay leaf|gorom|garam|chatni|oregano|stock|cube|spice","পেঁয়াজ|রসুন|আদা|হলুদ|মরিচ|জিরা|ধনিয়া|মশলা|লবণ|চিনি|তেজপাতা|এলাচ|দারুচিনি|লবঙ্গ|পাঁচফোড়ন|ধনেপাতা|পুদিনা")]];
+const QTY=/\b\d+(?:\.\d+)?\s*(?:kgs?|gms?|g|ltr|litre|liter|l|ta|pcs?|pieces?|hali|halli|dozen|doz|tk|taka)?\b/g;
+function parseItems(t){return String(t||"").toLowerCase().replace(/[()\[\]{}]/g," ").split(/[,;+&\n\/|]|\band\b|\bo\b|\bও\b|\bএবং\b|\bআর\b|\bsoho\b/).map(x=>x.replace(QTY," ").replace(/[০-৯]+/g," ").replace(/[^a-z\u0980-\u09ff ]/g," ").replace(/\s+/g," ").trim()).filter(x=>x.length>1)}
+function classify(t){const d=(S.dict||{})[t];if(d)return d;for(const[c,r]of FR)if(r.test(t))return c;const t2=t.replace(/^(kacha|kancha|sukna|shukna|desi|fresh|bhalo|boro|choto|kalo)\s*/,"");if(t2&&t2!==t){for(const[c,r]of FR)if(r.test(t2))return c}return null}
+function rankData(){const R={};S.mem.forEach(m=>R[m]={m,nut:0,tk:0,it:new Set(),junk:0});const mix={},daily={},unk={};let other=0;
+S.bz.filter(x=>x.d.startsWith(mon)).forEach(x=>{const dy=+x.d.slice(8);daily[dy]=(daily[dy]||0)+x.a;const seen=new Set();let p=0,pro=0,vg=0,st=0,sc=0,jk=0;
+parseItems(x.n).forEach(t=>{if(seen.has(t))return;seen.add(t);const c=classify(t);if(!c){unk[t]=(unk[t]||0)+1;return}if(c=="home")return;mix[c]=(mix[c]||0)+1;
+if(["fish","meat","egg","dairy","lentil"].includes(c)){pro++;p+=FG[c][2]}else if(c=="veg"){vg++;p+=2}else if(c=="fruit")p+=3;else if(c=="staple")st++;else if(c=="oil"||c=="spice")sc++;else if(c=="junk"){jk++;p-=3}
+if(R[x.b])R[x.b].it.add(t)});
+p+=Math.min(2,st)+Math.min(1,sc*.25);if(pro&&vg)p+=3;
+const r=R[x.b];if(r){r.nut+=p;r.tk+=x.a;r.junk+=jk}else other+=x.a});
+const L=Object.values(R).map(r=>({m:r.m,tk:r.tk,junk:r.junk,nut:Math.max(0,r.nut),items:r.it.size,val:r.tk>0?Math.max(0,r.nut)/(r.tk/100):0}));
+const mx=k=>Math.max(...L.map(r=>r[k]),0)||1,mN=mx("nut"),mI=mx("items"),mT=mx("tk"),mV=mx("val");
+L.forEach(r=>{r.score=Math.round(100*(.4*r.nut/mN+.25*r.items/mI+.2*r.tk/mT+.15*r.val/mV))});
+L.sort((a,b)=>b.score-a.score||b.nut-a.nut);
+const B={};[["nut","🥗 Healthiest"],["items","🧺 Most variety"],["val","💎 Best value"],["tk","💰 Top contributor"]].forEach(([k,t])=>{const m=Math.max(...L.map(r=>r[k]),0);if(m>0)L.filter(r=>r[k]===m).forEach(r=>(B[r.m]=B[r.m]||[]).push(t))});
+return{L,mix,daily,other,B,unk:Object.entries(unk).sort((a,b)=>b[1]-a[1])}}
+function rankCard(me){const D=rankData(),tot=Object.values(D.mix).reduce((a,b)=>a+b,0),H=["fish","meat","egg","dairy","lentil","veg","fruit"].reduce((a,k)=>a+(D.mix[k]||0),0),hp=tot?Math.round(H/tot*100):0,md=["🥇","🥈","🥉"];
+if(!D.L.some(r=>r.tk>0)&&!tot)return `<div class="c rk"><b>🏆 Bazar ranking</b><p class="m">No bazar in ${mon} yet. The ranking appears when bazar items are added.</p></div>`;
+const rows=D.L.map((r,i)=>`<div class="rkr${me===r.m?" me":""}"><div class="rkn">${r.tk>0?(md[i]||"#"+(i+1)):"–"}</div><div class="rkb"><b>${esc(r.m)}${me===r.m?" (You)":""}</b><div class="rkbar"><i style="width:${r.score}%"></i></div><div class="rks"><span>🥗 ${f(r.nut)} pts</span><span>🧺 ${r.items} items</span><span>৳${f(r.tk)}</span><span>🍟 ${r.junk} junk</span></div>${(D.B[r.m]||[]).length&&r.tk>0?`<div class="rkt">${D.B[r.m].map(t=>`<span>${t}</span>`).join("")}</div>`:""}</div><div class="rksc"><b>${r.tk>0?r.score:"-"}</b><span>score</span></div></div>`).join("");
+const mt=Math.max(...D.L.map(r=>r.tk),D.other,1),tb=D.L.map(r=>`<div class="hb"><span>${esc(r.m)}</span><div><i style="width:${r.tk/mt*100}%"></i></div><b>৳${f(r.tk)}</b></div>`).join("")+(D.other>0?`<div class="hb"><span>Other</span><div><i style="width:${D.other/mt*100}%;background:#94a3b8"></i></div><b>৳${f(D.other)}</b></div>`:"");
+const keys=Object.keys(FG).filter(k=>D.mix[k]);let acc=0;const stops=keys.map(k=>{const a=acc/tot*100;acc+=D.mix[k];return FG[k][3]+" "+a+"% "+acc/tot*100+"%"}).join(",");
+const nd=new Date(+mon.slice(0,4),+mon.slice(5),0).getDate(),mdv=Math.max(...Object.values(D.daily),1);let bars="";for(let d=1;d<=nd;d++){const v=D.daily[d]||0;bars+=`<div class="db2" title="${d}: ৳${f(v)}"><i style="height:${v/mdv*100}%"></i><span>${d%5==0||d==1?d:""}</span></div>`}
+return `<div class="c rk"><div class="ch"><b>🏆 Bazar ranking</b><span class="bd2 approved">${mon}</span></div><p class="m">Auto-detected from the item names in the bazar list: nutrition 40%, variety 25%, taka 20%, value for money 15%.</p>${rows}
+<details class="rkd"><summary>How the score is calculated</summary><p class="m">Each food item in a bazar entry earns points: fish 4, meat 3, egg 3, dairy 3, dal 3, fruit 3, vegetables 2, rice/flour/potato 1 (max 2 per entry), oil and spices 0.25 (max 1 per entry). Junk food and sweets cost 3 points. An entry with protein and vegetables together earns +3. Variety counts distinct items, taka is the amount spent, and value is nutrition points per ৳100. Each part is compared with the best member.</p></details></div>
+<div class="c rk"><b>📊 Taka spent by member</b><div class="hbs">${tb}</div></div>
+<div class="c rk"><b>🥗 What the mess bought</b>${tot?`<div class="dn"><div class="dnc" style="background:conic-gradient(${stops})"><span>${hp}%<small>healthy</small></span></div><div class="dnl">${keys.map(k=>`<div><i style="background:${FG[k][3]}"></i>${FG[k][1]} ${FG[k][0]}<b>${D.mix[k]}</b></div>`).join("")}</div></div>`:'<p class="m">No food items recognized yet.</p>'}</div>
+<div class="c rk"><b>📅 Daily bazar spend</b><div class="dbs">${bars}</div></div>`}
+function unkCard(){const u=rankData().unk;if(!u.length)return "";window.__unk=u.map(x=>x[0]);const o=Object.keys(FG).map(k=>`<option value="${k}">${FG[k][1]} ${FG[k][0]}</option>`).join("");
+return `<div class="c"><b>🔎 Items I could not recognize (${u.length})</b><p class="m">Choose a category once and it is remembered for all future bazar.</p>${u.map((x,i)=>`<div class="r"><span>${esc(x[0])} <span class="m">×${x[1]}</span></span><select class="uk" data-uk="${i}"><option value="">Choose…</option>${o}</select></div>`).join("")}</div>`}
 function bzList(a,adm){if(!a.length)return '<p class="m">Nothing yet</p>';
 const tot={};a.forEach(x=>{const k=x.b||"Other";tot[k]=(tot[k]||0)+x.a});
 const mn=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -219,7 +274,8 @@ const rows=S.mem.map(m=>{const dp0=S.dp.filter(x=>x.d.startsWith(mon)&&x.m==m).r
 return{tm,tb,rate,rows,cm,rn,nt,fx,tcm:S.cm[mon]||0,trn:(S.rent&&S.rent[mon])||0,tnt:(S.net&&S.net[mon])||0,oth:bzm[""]||0}}
 async function boot(){
 if(CFG.key.startsWith("YOUR"))return A.innerHTML=`<h1>🍛 Meal Management System</h1><div class="c"><b>Setup required</b><p class="m">Set your Firebase API key and database URL in CFG at the top of the file.</p></div>`;
-const h=location.hash;if(h.startsWith("#v="))return memberBoot(h.slice(3));
+const h=location.hash,seg=location.pathname.replace(/\/+$/,"").split("/").filter(Boolean);if(h.startsWith("#v="))return memberBoot(h.slice(3));
+if(CFG.mess&&seg.length==1&&!/\.html?$/i.test(seg[0]))return memberBoot(CFG.mess+"~"+seg[0]);
 if(!sess)return loginUI();
 try{await tok();const d=await db("GET","mess/"+sess.uid+"/data");S=d?norm(d):null;if(S)await loadPend();PD.forEach(p=>seen.add(p.k));draw();autoSnap()}
 catch(e){const c=lget("mh3");if(c){S=norm(c);draw();setSt("⚠️ Offline: "+e.message)}else{toast(e.message);loginUI()}}}
@@ -229,7 +285,7 @@ $("li").onclick=go(false);$("su").onclick=go(true)}
 function setup(){A.innerHTML=`<h1>🍛 New Mess</h1><div class="c"><input id="n" placeholder="Mess name"><textarea id="u" rows="5" placeholder="Member names (separate with commas or new lines)"></textarea><button id="go">Get started</button></div>`;
 $("go").onclick=()=>{const m=$("u").value.split(/[,\n]/).map(clean).filter(Boolean);if(!m.length)return alert("Add at least one member");S=norm({name:$("n").value.trim()||"Our Mess",mem:[...new Set(m)]});save();draw()}}
 function draw(){if(!S)return setup();if(!window.pt)window.pt=setInterval(poll,20000);
-const T=[["m","Meals","🍽️"],["b","Bazar","🛒"],["s","Summary","📊"]],R0=calc();
+const T=[["m","Meals","🍽️"],["b","Bazar","🛒"],["r","Ranking","🏆"],["s","Summary","📊"]],R0=calc();
 const nav=`<nav class="nav">${T.map(x=>`<button data-t="${x[0]}" class="${tab==x[0]?"a":""}"><i>${x[2]}</i>${x[1]}${x[0]=="b"&&PD.length?"<em>"+PD.length+"</em>":""}</button>`).join("")}</nav>`;
 let h=`<div class="top"><div class="tl"><div class="nm">${esc(S.name)}</div><div class="m" id="st">☁️</div></div><div class="act"><button class="x" id="cd" title="Statement card">📸</button><button class="x" id="nt">🔔</button><button class="x" id="lo">Logout</button></div></div><div class="mb"><input type="month" id="mo" value="${mon}"></div><div class="stats"><div class="sc"><span>Total Bazar</span><b>৳${f(R0.tb)}</b></div><div class="sc"><span>Total Meals</span><b>${f(R0.tm)}</b></div><div class="sc"><span>Meal Rate</span><b>৳${f(R0.rate)}</b></div></div>`;
 if(tab=="m"){const dm=S.meals[date]||{},tot=S.mem.reduce((a,m)=>a+(dm[m]||0),0);
@@ -240,8 +296,8 @@ h+=`<div class="c"><div class="r"><b>Bazar sent by members</b><button class="x" 
 if(tab=="s"){const r=calc();if(lk)h+=shareCard(lk.t);h+='<button id="cd2">📸 Send month-end statement card on WhatsApp</button>';
 h+=`<div class="c"><label class="fl">House rent (split equally)</label><input id="fr" type="number" inputmode="decimal" placeholder="House rent ৳" value="${(S.rent&&S.rent[mon])||""}"><label class="fl">Internet bill (split equally)</label><input id="fi" type="number" inputmode="decimal" placeholder="Internet bill ৳" value="${(S.net&&S.net[mon])||""}"><label class="fl">Common cost: maid, gas, etc. (split equally)</label><input id="cm" type="number" inputmode="decimal" placeholder="Common cost ৳" value="${S.cm[mon]||""}"><label class="fl">Your WhatsApp number (members can notify you here)</label><input id="ph" placeholder="Your WhatsApp number (members can notify you)" value="${esc(S.ph||"")}"></div>
 <div class="c"><b>Shared expenses (split equally)</b><div class="r"><span>House rent</span><b>৳${f(r.trn)}<span class="m"> · ৳${f(r.rn)} each</span></b></div><div class="r"><span>Internet bill</span><b>৳${f(r.tnt)}<span class="m"> · ৳${f(r.nt)} each</span></b></div><div class="r"><span>Common cost</span><b>৳${f(r.tcm)}<span class="m"> · ৳${f(r.cm)} each</span></b></div></div>
-<div class="c">${r.rows.map(x=>`<div class="r"><span><b>${esc(x.m)}</b><br><span class="m">${f(x.meals)} meals · Bazar ৳${f(x.bz)} · Cost ৳${f(x.cost)}</span><br><span class="${x.bal<0?"n":"p"}">${x.bal<0?"To pay":"To receive"} ৳${f(Math.abs(x.bal))}</span></span><button class="x" data-l="${esc(x.m)}">Link</button></div>`).join("")}</div><p class="m">A member's link always shows live figures. Send it once.</p><div class="c"><b>Backup &amp; Restore</b><p class="m">Download a backup file with all members, meals, bazar and bills. To restore, choose that file and tap Restore.</p><button id="bd2">⬇ Download backup file</button><label class="fl">Restore from a backup file</label><input type="file" id="bf" accept=".json,application/json"><button class="g" id="br" disabled>Restore data</button><div id="bl"></div></div><div class="c"><input id="rq" placeholder="Type RESET to delete"><button class="g" id="rs">Delete all data and start over</button></div>`}
-A.innerHTML=h+nav;bind()}
+<div class="c">${r.rows.map(x=>`<div class="r"><span><b>${esc(x.m)}</b><br><span class="m">${f(x.meals)} meals · Bazar ৳${f(x.bz)} · Cost ৳${f(x.cost)}</span><br><span class="${x.bal<0?"n":"p"}">${x.bal<0?"To pay":"To receive"} ৳${f(Math.abs(x.bal))}</span></span><button class="x" data-l="${esc(x.m)}">Link</button></div>`).join("")}</div><p class="m">A member's link always shows live figures. Send it once.${CFG.mess===sess.uid?" Short links are on (yoursite/Name).":" Short links are off. Set mess to "+sess.uid+" in CFG (top of the file) to turn them on."}</p><div class="c"><b>Backup &amp; Restore</b><p class="m">Download a backup file with all members, meals, bazar and bills. To restore, choose that file and tap Restore.</p><button id="bd2">⬇ Download backup file</button><label class="fl">Restore from a backup file</label><input type="file" id="bf" accept=".json,application/json"><button class="g" id="br" disabled>Restore data</button><div id="bl"></div></div><div class="c"><input id="rq" placeholder="Type RESET to delete"><button class="g" id="rs">Delete all data and start over</button></div>`}
+if(tab=="r")h+=rankCard(null)+unkCard();A.innerHTML=h+nav;bind()}
 function bind(){A.querySelectorAll("[data-t]").forEach(b=>b.onclick=async()=>{tab=b.dataset.t;lk=null;if(tab=="b")try{await loadPend()}catch(e){}draw()});
 $("lo").onclick=()=>{sess=null;idt=null;lset("mhs",null);lset("mh3",null);S=null;loginUI()};
 const dt=$("dt");if(dt)dt.onchange=()=>{if(dt.value){date=dt.value;mon=date.slice(0,7);draw()}};
@@ -249,10 +305,11 @@ A.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const m=S.mem[+b.datase
 A.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{const k=b.dataset.x,id=+k.slice(1);if(b.dataset.s!="1"){b.dataset.s="1";b.textContent="Sure?";return}if(k[0]=="b"){const gone=S.bz.find(x=>x.id==id);S.bz=S.bz.filter(x=>x.id!=id);if(gone)cleanReq(gone)}else S.dp=S.dp.filter(x=>x.id!=id);save();draw()});
 A.querySelectorAll("[data-ok]").forEach(b=>b.onclick=async()=>{const p=PD.find(x=>x.k==b.dataset.ok);try{await db("PATCH","mess/"+sess.uid+"/pending/"+p.k,{s:"approved",at:Date.now()})}catch(e){return toast("Could not approve: "+e.message)}S.bz.push({id:uid(),d:String(p.d),a:+p.a,n:p.n||"",b:p.u,pk:p.k});save();PD=PD.filter(x=>x!=p);draw()});
 A.querySelectorAll("[data-no]").forEach(b=>b.onclick=async()=>{const k=b.dataset.no,w=(A.querySelector('[data-rs="'+k+'"]')||{value:""}).value.trim();try{await db("PATCH","mess/"+sess.uid+"/pending/"+k,{s:"rejected",at:Date.now(),why:w})}catch(e){return toast("Could not reject: "+e.message)}PD=PD.filter(x=>x.k!=k);draw()});
-A.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{const m=b.dataset.l;lk={t:`${S.name}: ${m}, View your meals and statement here:\n${location.href.split("#")[0]}#v=${sess.uid}~${encodeURIComponent(m)}`};draw();scrollTo(0,0)});
+A.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{const m=b.dataset.l;lk={t:`${S.name}: ${m}, View your meals and statement here:\n${memLink(m)}`};draw();scrollTo(0,0)});
 if($("cp"))$("cp").onclick=()=>cpy("sc","cp");
 if($("cl"))$("cl").onclick=()=>{lk=null;draw()};
 if($("rf"))$("rf").onclick=async()=>{try{await loadPend();draw()}catch(e){toast(e.message)}};
+A.querySelectorAll("[data-uk]").forEach(sel=>sel.onchange=()=>{const k=(window.__unk||[])[+sel.dataset.uk];if(!k||!sel.value)return;S.dict=S.dict||{};S.dict[k]=sel.value;save();draw()});
 if($("am"))$("am").onclick=()=>{const n=clean($("nm").value);if(n&&!S.mem.includes(n)){S.mem.push(n);save();draw()}};
 if($("ab"))$("ab").onclick=()=>{const a=+$("ba").value;if(!$("bb").value)return alert("Select who did the bazar");if(a>0){S.bz.push({id:uid(),d:date,a,n:$("bn").value.trim(),b:$("bb").value});save();draw()}};
 if($("ad"))$("ad").onclick=()=>{const a=+$("da").value;if(a>0){S.dp.push({id:uid(),d:date,m:$("dm").value,a});save();draw()}};
@@ -290,7 +347,7 @@ const o=document.createElement("div");o.id="dp";o.className="dpo";
 o.innerHTML=`<div class="dps" role="dialog" aria-modal="true"><div class="dph"><b>${dt}</b><button class="x d" id="dpx" aria-label="Close">✕</button></div><div class="dg"><div><span>Your meals</span><b>${f(x.me)}</b></div><div><span>Your bazar</span><b>${m2(x.bt)}</b></div></div><div class="dpl"><b>🛒 Bazar details</b>${x.items.length?x.items.map(i=>`<div class="r"><span>${esc(i.n||"Bazar")}</span><b>${m2(i.a)}</b></div>`).join("")+`<div class="bt2"><span>Total</span><b>${m2(x.bt)}</b></div>`:'<p class="m">You did no bazar on this day.</p>'}</div></div>`;
 const kd=e=>{if(e.key=="Escape")close()},close=()=>{o.remove();document.removeEventListener("keydown",kd)};
 o.onclick=e=>{if(e.target===o)close()};document.addEventListener("keydown",kd);document.body.appendChild(o);$("dpx").onclick=close;$("dpx").focus()}
-async function load(id,u){const d=await db("GET","mess/"+id+"/data");if(!d)return A.innerHTML="<p class='n'>Mess not found</p>";S=norm(d);member(id,u)}
+async function load(id,u){const d=await db("GET","mess/"+id+"/data");if(!d)return A.innerHTML="<p class='n'>Mess not found</p>";S=norm(d);const cn=S.mem.find(x=>String(x).toLowerCase()===u.toLowerCase())||u;member(id,cn)}
 function member(id,u){window.mid=id;window.mu=u;if(!window.mp)window.mp=setInterval(()=>reqs(window.mid,window.mu,true),30000);const R=calc(),r=R.rows.find(x=>x.m==u);if(!r)return A.innerHTML=`<div class="c"><b class="n">${esc(u)} is not a member of this mess</b></div>`;
 const ml=Object.keys(S.meals).filter(d=>d.startsWith(mon)&&S.meals[d][u]>0).sort(),bz=S.bz.filter(x=>x.d.startsWith(mon)).sort((a,b)=>b.d.localeCompare(a.d)),neg=r.bal<0;
 A.innerHTML=`<div class="hero"><div class="av">${esc(u.trim().charAt(0).toUpperCase())}</div><div><div class="nm">${esc(u)}</div><div class="m2">${esc(S.name)}</div></div><button class="x" id="mn" title="Notifications">🔔</button><button class="x" id="rf" title="Refresh">⟳</button></div>
@@ -312,7 +369,8 @@ window.__days=DAYS;
 return `<div class="c cal"><div class="ch"><b>🍽️ Your Meals &amp; Bazar</b><span class="rqa"><span class="bd2 approved">${f(r.meals)} meals</span><span class="bd2 blue">${m2(r.bz)} bazar</span></span></div><div class="cs"><div><b>${f(r.meals)}</b><span>Total meals</span></div><div><b>${days}</b><span>Days with meals</span></div><div><b>${days?f(r.meals/days):0}</b><span>Avg per day</span></div></div><div class="cw">${["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(w=>`<span>${w}</span>`).join("")}</div><div class="cg">${cells}</div><div class="m lg"><span class="lgd g"></span>Meals <span class="lgd b"></span>Your bazar (৳) · tap a date for details</div></div>`})()}
 <div class="c"><b>🛒 Report Bazar</b><input type="date" id="bd" value="${today()}"><input id="ba" type="number" inputmode="decimal" placeholder="Cost ৳"><input id="bn" placeholder="What was bought"><button id="bs">Send to admin</button><div id="so"></div><p class="m">The admin will verify and add it.</p></div>
 <div id="rq"></div>
-<div class="c"><b>🧾 This month's bazar</b>${bzList(bz,false)}</div>`;
+<div class="c"><b>🧾 This month's bazar</b>${bzList(bz,false)}</div>
+${rankCard(u)}`;
 $("mo").onchange=e=>{if(e.target.value){mon=e.target.value;member(id,u)}};
 $("rf").onclick=()=>load(id,u).catch(e=>toast(e.message));
 $("mn").onclick=async()=>{try{const q=await Notification.requestPermission();toast(q=="granted"?"Notifications enabled":"Notifications off",q=="granted"?"#0f7b4f":null)}catch(e){toast("Not supported in this browser")}};

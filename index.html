@@ -44,7 +44,7 @@ body{overflow-x:hidden}input,select,textarea,button{font-size:16px}
 .mb input{margin:10px 0 0}
 .r>span:first-child{min-width:0;flex:1;overflow-wrap:anywhere}
 .q{min-width:118px}
-#cd2{background:linear-gradient(135deg,#25d366,#128c7e);margin:10px 0}
+#cd2,#rk2{background:linear-gradient(135deg,#25d366,#128c7e);margin:10px 0}
 .hero{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#0f7b4f,#0a5a3a);color:#fff;border-radius:18px;padding:16px;box-shadow:var(--sh)}
 .hero>div:nth-child(2){flex:1;min-width:0}.hero .nm{font-size:20px;font-weight:700;overflow-wrap:anywhere}.hero .m2{opacity:.8;font-size:13px}
 .hero .x{margin:0;background:rgba(255,255,255,.18);color:#fff;border:0;font-size:18px}
@@ -210,6 +210,64 @@ return `<div class="c rk"><div class="ch"><b>🏆 Bazar ranking</b><span class="
 <div class="c rk"><b>📊 Taka spent by member</b><div class="hbs">${tb}</div></div>
 <div class="c rk"><b>🥗 What the mess bought</b>${tot?`<div class="dn"><div class="dnc" style="background:conic-gradient(${stops})"><span>${hp}%<small>healthy</small></span></div><div class="dnl">${keys.map(k=>`<div><i style="background:${FG[k][3]}"></i>${FG[k][1]} ${FG[k][0]}<b>${D.mix[k]}</b></div>`).join("")}</div></div>`:'<p class="m">No food items recognized yet.</p>'}</div>
 <div class="c rk"><b>📅 Daily bazar spend</b><div class="dbs">${bars}</div></div>`}
+function rankCanvas(){const D=rankData(),L=D.L,tot=Object.values(D.mix).reduce((a,b)=>a+b,0),hc=["fish","meat","egg","dairy","lentil","veg","fruit"].reduce((a,k)=>a+(D.mix[k]||0),0),hp=tot?Math.round(hc/tot*100):0;
+const top=L.filter(r=>r.tk>0).slice(0,3),keys=Object.keys(FG).filter(k=>D.mix[k]),nb=L.length+(D.other>0?1:0);
+const mo=n=>"৳"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+let mname=mon;try{mname=new Intl.DateTimeFormat("en-US",{month:"long",year:"numeric"}).format(new Date(mon+"-01"))}catch(e){}
+const W=1400,M=56,IN=W-2*M,RH=136,podH=top.length?470:0,tblH=130+L.length*RH+20,chH=Math.max(130+nb*58+10+44+4*46+20,150+keys.length*42+30,430),dlyH=330,Ht=330+podH+tblH+chH+60+dlyH+60+200;
+const c=document.createElement("canvas");c.width=W;c.height=Ht;const x=c.getContext("2d"),ff='"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif',G="#0f7b4f",RD="#c0392b",pal=["#0f7b4f","#2563eb","#d97706","#7c3aed","#db2777","#0891b2","#65a30d","#ea580c"];
+const sh=(b,y)=>{x.shadowColor="rgba(0,0,0,.10)";x.shadowBlur=b;x.shadowOffsetY=y},pn=(a,b,w,h)=>{x.save();sh(18,5);rr(x,a,b,w,h,26,"#fff");x.restore()};
+x.fillStyle="#eef3f0";x.fillRect(0,0,W,Ht);
+const g=x.createLinearGradient(0,0,W,330);g.addColorStop(0,"#12935e");g.addColorStop(1,"#084a31");x.fillStyle=g;x.fillRect(0,0,W,330);
+x.globalAlpha=.08;x.fillStyle="#fff";[[W-200,50,190],[W-60,270,130],[W-460,310,100]].forEach(o=>{x.beginPath();x.arc(o[0],o[1],o[2],0,7);x.fill()});x.globalAlpha=1;
+x.textAlign="left";x.textBaseline="alphabetic";x.fillStyle="#fff";x.font="700 70px "+ff;x.fillText("🏆 Bazar Ranking",M,118);
+x.font="400 38px "+ff;x.fillStyle="rgba(255,255,255,.92)";x.fillText(fit(x,S.name,1100)+" · "+mname,M,184);
+rr(x,M,214,720,50,25,"rgba(255,255,255,.18)");x.font="400 25px "+ff;x.fillStyle="#fff";x.fillText("Nutrition 40% · Variety 25% · Taka 20% · Value 15%",M+24,248);
+let y=330;
+if(top.length){y+=40;const cw=(IN-48)/3,md=["🥇","🥈","🥉"],lift=[0,40,80],col=[1,0,2];
+top.forEach((r,i)=>{const cx=M+col[i]*(cw+24),y0=y+lift[i],mid=cx+cw/2;pn(cx,y0,cw,352);
+x.textAlign="center";x.textBaseline="middle";x.font="58px "+ff;x.fillStyle="#000";x.fillText(md[i],mid,y0+56);
+x.fillStyle=pal[L.indexOf(r)%pal.length];x.beginPath();x.arc(mid,y0+130,38,0,7);x.fill();x.fillStyle="#fff";x.font="700 34px "+ff;x.fillText(r.m.trim().charAt(0),mid,y0+132);
+x.fillStyle="#17201b";x.font="700 33px "+ff;x.fillText(fit(x,r.m,cw-50),mid,y0+198);
+x.fillStyle=G;x.font="700 64px "+ff;x.fillText(String(r.score),mid,y0+254);x.fillStyle="#6b7770";x.font="400 22px "+ff;x.fillText("score",mid,y0+292);
+x.font="400 23px "+ff;x.fillText(f(r.nut)+" pts · "+r.items+" items · ৳"+f(r.tk),mid,y0+322)});
+y+=podH-40}
+y+=30;x.textAlign="left";x.textBaseline="alphabetic";rr(x,M,y,8,44,4,G);x.fillStyle="#17201b";x.font="700 36px "+ff;x.fillText("Full ranking",M+28,y+36);
+const C={n:760,i:880,t:1075,j:1180,s:W-M-24};let hy=y+96;x.textBaseline="middle";x.fillStyle="#6b7770";x.font="500 24px "+ff;x.textAlign="left";x.fillText("Member",M+104,hy);x.textAlign="right";
+[["Nutrition",C.n],["Items",C.i],["Taka",C.t],["Junk",C.j],["Score",C.s]].forEach(h=>x.fillText(h[0],h[1],hy));
+y+=130;
+L.forEach((r,i)=>{x.save();sh(12,3);rr(x,M,y,IN,RH-14,22,"#fff");x.restore();const cy=y+(RH-14)/2,act=r.tk>0;
+x.textAlign="center";x.textBaseline="middle";x.fillStyle=pal[i%pal.length];x.beginPath();x.arc(M+50,cy,28,0,7);x.fill();x.fillStyle="#fff";x.font="700 28px "+ff;x.fillText(r.m.trim().charAt(0),M+50,cy+2);
+x.font="30px "+ff;x.fillStyle="#17201b";x.fillText(act?(["🥇","🥈","🥉"][i]||"#"+(i+1)):"–",M+112,cy);
+x.textAlign="left";x.fillStyle="#17201b";x.font="600 31px "+ff;x.fillText(fit(x,r.m,300),M+150,y+34);
+rr(x,M+150,y+58,300,10,5,"#e3ebe5");if(act&&r.score>0)rr(x,M+150,y+58,Math.max(12,300*r.score/100),10,5,G);
+const bg=(D.B[r.m]||[]).join("  ·  ");x.font="400 21px "+ff;x.fillStyle="#2563eb";x.fillText(act?fit(x,bg,420):"No bazar yet",M+150,y+96);
+x.textAlign="right";x.fillStyle="#2b352f";x.font="400 27px "+ff;x.fillText(f(r.nut)+" pts",C.n,cy);x.fillText(String(r.items),C.i,cy);x.fillText(mo(r.tk),C.t,cy);x.fillStyle=r.junk?RD:"#2b352f";x.fillText(String(r.junk),C.j,cy);
+const t=act?String(r.score):"-";x.font="700 30px "+ff;const w=Math.max(110,x.measureText(t).width+50);rr(x,C.s-w+22,cy-28,w,56,28,"rgba(15,123,79,.12)");x.fillStyle=G;x.fillText(t,C.s,cy+1);
+y+=RH});
+y+=20;const px=M,pw=(IN-28)/2,yc=y;
+pn(px,yc,pw,chH);x.textAlign="left";x.textBaseline="alphabetic";x.fillStyle="#17201b";x.font="700 31px "+ff;x.fillText("Taka spent by member",px+30,yc+58);
+const mt=Math.max(...L.map(r=>r.tk),D.other,1),bl=L.map(r=>[r.m,r.tk,G]);if(D.other>0)bl.push(["Other",D.other,"#94a3b8"]);
+bl.forEach((b,i)=>{const by=yc+110+i*58;x.textBaseline="middle";x.textAlign="left";x.fillStyle="#2b352f";x.font="400 25px "+ff;x.fillText(fit(x,b[0],150),px+30,by);
+rr(x,px+190,by-12,pw-190-190,24,12,"#e3ebe5");if(b[1]>0)rr(x,px+190,by-12,Math.max(14,(pw-380)*b[1]/mt),24,12,b[2]==G?pal[i%pal.length]:b[2]);
+x.textAlign="right";x.font="600 25px "+ff;x.fillStyle="#17201b";x.fillText(mo(b[1]),px+pw-26,by)});
+{const ty=yc+110+bl.length*58+10;x.fillStyle="#e1e8e3";x.fillRect(px+30,ty,pw-60,2);
+[["Total bazar",mo(L.reduce((a,r)=>a+r.tk,0)+D.other)],["Food items detected",String(tot)],["Healthy items",hp+"%"],["Junk items",String(L.reduce((a,r)=>a+r.junk,0))]].forEach((v,i)=>{const ry=ty+44+i*46;x.textBaseline="middle";x.textAlign="left";x.fillStyle="#6b7770";x.font="400 25px "+ff;x.fillText(v[0],px+30,ry);x.textAlign="right";x.fillStyle="#17201b";x.font="700 26px "+ff;x.fillText(v[1],px+pw-26,ry)})}
+const rx=px+pw+28;pn(rx,yc,pw,chH);x.textBaseline="alphabetic";x.textAlign="left";x.fillStyle="#17201b";x.font="700 31px "+ff;x.fillText("What the mess bought",rx+30,yc+58);
+if(!tot){x.fillStyle="#6b7770";x.font="400 26px "+ff;x.fillText("No food items recognized yet.",rx+30,yc+130)}else{
+const dx=rx+150,dy=yc+250;let a0=-Math.PI/2;keys.forEach(k=>{const a1=a0+D.mix[k]/tot*Math.PI*2;x.fillStyle=FG[k][3];x.beginPath();x.arc(dx,dy,115,a0,a1);x.arc(dx,dy,68,a1,a0,true);x.closePath();x.fill();a0=a1});
+x.textAlign="center";x.textBaseline="middle";x.fillStyle=G;x.font="700 46px "+ff;x.fillText(hp+"%",dx,dy-8);x.fillStyle="#6b7770";x.font="400 21px "+ff;x.fillText("healthy",dx,dy+28);
+keys.forEach((k,i)=>{const ly=yc+112+i*42;x.fillStyle=FG[k][3];rr(x,rx+300,ly-10,20,20,6,FG[k][3]);x.textAlign="left";x.fillStyle="#2b352f";x.font="400 24px "+ff;x.fillText(FG[k][1]+" "+fit(x,FG[k][0],225),rx+330,ly);x.textAlign="right";x.font="700 24px "+ff;x.fillStyle="#17201b";x.fillText(String(D.mix[k]),rx+pw-26,ly)})}
+y=yc+chH+60;pn(M,y,IN,dlyH);x.textBaseline="alphabetic";x.textAlign="left";x.fillStyle="#17201b";x.font="700 31px "+ff;x.fillText("Daily bazar spend",M+30,y+58);
+const nd=new Date(+mon.slice(0,4),+mon.slice(5),0).getDate(),mdv=Math.max(...Object.values(D.daily),1),bw=(IN-80)/nd,base=y+dlyH-52;
+for(let d=1;d<=nd;d++){const v=D.daily[d]||0,h=v/mdv*150,bx=M+40+(d-1)*bw;rr(x,bx+3,base-Math.max(h,3),bw-6,Math.max(h,3),Math.min(8,bw/3,Math.max(h,3)/2),v?"#2563eb":"#dbe3dd");
+x.textAlign="center";x.fillStyle="#6b7770";x.font="400 19px "+ff;x.fillText(String(d),bx+bw/2,base+28);if(v&&bw>=30){x.fillStyle="#2563eb";x.font="600 17px "+ff;x.fillText(v>=1000?(v/1000).toFixed(1).replace(".0","")+"k":String(Math.round(v)),bx+bw/2,base-Math.max(h,3)-10)}}
+y+=dlyH+60;x.fillStyle="#d3dcd6";x.fillRect(M,y,IN,2);x.textAlign="center";x.fillStyle="#6b7770";x.font="400 23px "+ff;x.fillText("Scores are auto-detected from the item names in the bazar list.",W/2,y+52);
+x.font="500 29px "+ff;x.fillText("© Md. Hafizur Rahman",W/2,y+104);
+return c}
+async function sendRank(){const D=rankData();if(!D.L.some(r=>r.tk>0))return toast("No bazar in this month yet");const c=rankCanvas(),name="ranking-"+mon+".png";c.toBlob(async bl=>{const file=new File([bl],name,{type:"image/png"});
+try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:S.name+" bazar ranking "+mon});return}}catch(e){if(e&&e.name=="AbortError")return}
+const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=name;document.body.appendChild(a);a.click();a.remove();toast("Image downloaded. Send on WhatsApp.","#0f7b4f")},"image/png")}
 function unkCard(){const u=rankData().unk;if(!u.length)return "";window.__unk=u.map(x=>x[0]);const o=Object.keys(FG).map(k=>`<option value="${k}">${FG[k][1]} ${FG[k][0]}</option>`).join("");
 return `<div class="c"><b>🔎 Items I could not recognize (${u.length})</b><p class="m">Choose a category once and it is remembered for all future bazar.</p>${u.map((x,i)=>`<div class="r"><span>${esc(x[0])} <span class="m">×${x[1]}</span></span><select class="uk" data-uk="${i}"><option value="">Choose…</option>${o}</select></div>`).join("")}</div>`}
 function bzList(a,adm){if(!a.length)return '<p class="m">Nothing yet</p>';
@@ -296,8 +354,8 @@ h+=`<div class="c"><div class="r"><b>Bazar sent by members</b><button class="x" 
 if(tab=="s"){const r=calc();if(lk)h+=shareCard(lk.t);h+='<button id="cd2">📸 Send month-end statement card on WhatsApp</button>';
 h+=`<div class="c"><label class="fl">House rent (split equally)</label><input id="fr" type="number" inputmode="decimal" placeholder="House rent ৳" value="${(S.rent&&S.rent[mon])||""}"><label class="fl">Internet bill (split equally)</label><input id="fi" type="number" inputmode="decimal" placeholder="Internet bill ৳" value="${(S.net&&S.net[mon])||""}"><label class="fl">Common cost: maid, gas, etc. (split equally)</label><input id="cm" type="number" inputmode="decimal" placeholder="Common cost ৳" value="${S.cm[mon]||""}"><label class="fl">Your WhatsApp number (members can notify you here)</label><input id="ph" placeholder="Your WhatsApp number (members can notify you)" value="${esc(S.ph||"")}"></div>
 <div class="c"><b>Shared expenses (split equally)</b><div class="r"><span>House rent</span><b>৳${f(r.trn)}<span class="m"> · ৳${f(r.rn)} each</span></b></div><div class="r"><span>Internet bill</span><b>৳${f(r.tnt)}<span class="m"> · ৳${f(r.nt)} each</span></b></div><div class="r"><span>Common cost</span><b>৳${f(r.tcm)}<span class="m"> · ৳${f(r.cm)} each</span></b></div></div>
-<div class="c">${r.rows.map(x=>`<div class="r"><span><b>${esc(x.m)}</b><br><span class="m">${f(x.meals)} meals · Bazar ৳${f(x.bz)} · Cost ৳${f(x.cost)}</span><br><span class="${x.bal<0?"n":"p"}">${x.bal<0?"To pay":"To receive"} ৳${f(Math.abs(x.bal))}</span></span><button class="x" data-l="${esc(x.m)}">Link</button></div>`).join("")}</div><p class="m">A member's link always shows live figures. Send it once.${CFG.mess===sess.uid?" Short links are on (yoursite/Name).":" Short links are off. Set mess to "+sess.uid+" in CFG (top of the file) to turn them on."}</p><div class="c"><b>Backup &amp; Restore</b><p class="m">Download a backup file with all members, meals, bazar and bills. To restore, choose that file and tap Restore.</p><button id="bd2">⬇ Download backup file</button><label class="fl">Restore from a backup file</label><input type="file" id="bf" accept=".json,application/json"><button class="g" id="br" disabled>Restore data</button><div id="bl"></div></div><div class="c"><input id="rq" placeholder="Type RESET to delete"><button class="g" id="rs">Delete all data and start over</button></div>`}
-if(tab=="r")h+=rankCard(null)+unkCard();A.innerHTML=h+nav;bind()}
+<div class="c">${r.rows.map(x=>`<div class="r"><span><b>${esc(x.m)}</b><br><span class="m">${f(x.meals)} meals · Bazar ৳${f(x.bz)} · Cost ৳${f(x.cost)}</span><br><span class="${x.bal<0?"n":"p"}">${x.bal<0?"To pay":"To receive"} ৳${f(Math.abs(x.bal))}</span></span><button class="x" data-l="${esc(x.m)}">Link</button></div>`).join("")}</div><p class="m">A member's link always shows live figures. Send it once.${sess&&CFG.mess===sess.uid?" Short links are on (yoursite/Name).":" Short links are off. Set mess to "+(sess?sess.uid:"")+" in CFG (top of the file) to turn them on."}</p><div class="c"><b>Backup &amp; Restore</b><p class="m">Download a backup file with all members, meals, bazar and bills. To restore, choose that file and tap Restore.</p><button id="bd2">⬇ Download backup file</button><label class="fl">Restore from a backup file</label><input type="file" id="bf" accept=".json,application/json"><button class="g" id="br" disabled>Restore data</button><div id="bl"></div></div><div class="c"><input id="rq" placeholder="Type RESET to delete"><button class="g" id="rs">Delete all data and start over</button></div>`}
+if(tab=="r")h+='<button id="rk2">📸 Share ranking card (image) on WhatsApp</button>'+rankCard(null)+unkCard();A.innerHTML=h+nav;bind()}
 function bind(){A.querySelectorAll("[data-t]").forEach(b=>b.onclick=async()=>{tab=b.dataset.t;lk=null;if(tab=="b")try{await loadPend()}catch(e){}draw()});
 $("lo").onclick=()=>{sess=null;idt=null;lset("mhs",null);lset("mh3",null);S=null;loginUI()};
 const dt=$("dt");if(dt)dt.onchange=()=>{if(dt.value){date=dt.value;mon=date.slice(0,7);draw()}};
@@ -321,7 +379,7 @@ if($("bd2")){$("bd2").onclick=dlBackup;snapList();const bf=$("bf"),br=$("br");bf
 br.onclick=()=>{const fl=bf.files[0];if(!fl)return toast("Choose a backup file first");const rd=new FileReader();rd.onload=async()=>{let o;try{o=JSON.parse(rd.result);if(!Array.isArray(o.mem))throw 0}catch(x){return toast("This is not a valid backup file")}
 try{await db("PUT","mess/"+sess.uid+"/backups/before-restore",S)}catch(e){}
 S=norm(o);save();draw();toast("Data restored","#0f7b4f")};rd.readAsText(fl)}}
-if($("cd"))$("cd").onclick=sendCard;if($("cd2"))$("cd2").onclick=sendCard;
+if($("rk2"))$("rk2").onclick=sendRank;if($("cd"))$("cd").onclick=sendCard;if($("cd2"))$("cd2").onclick=sendCard;
 if($("cr"))$("cr").onchange=e=>{S.cr=e.target.checked;save();draw()};
 if($("ph"))$("ph").onchange=e=>{S.ph=e.target.value.trim();save()};
 if($("nt"))$("nt").onclick=async()=>{try{const p=await Notification.requestPermission();toast(p=="granted"?"Notifications enabled":"Notifications off",p=="granted"?"#0f7b4f":null)}catch(e){toast("Not supported in this browser")}};

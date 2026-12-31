@@ -126,6 +126,24 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .dnl{flex:1;min-width:150px;font-size:13px}.dnl div{display:flex;align-items:center;gap:6px;padding:3px 0}.dnl i{width:10px;height:10px;border-radius:3px;flex:none}.dnl b{margin-left:auto}
 .dbs{display:flex;align-items:flex-end;gap:2px;height:110px;margin-top:10px;padding-bottom:16px}.db2{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative;min-width:0}.db2 i{display:block;width:100%;background:#2563eb;border-radius:3px 3px 0 0;min-height:1px}.db2 span{position:absolute;bottom:-15px;font-size:9px;color:var(--mut)}
 .uk{width:auto;max-width:50%;margin:0;padding:8px}
+.bks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 10px}.bks>div{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px 6px;text-align:center;box-shadow:var(--sh)}.bks span{display:block;font-size:11px;color:var(--mut)}.bks b{display:block;font-size:17px;font-variant-numeric:tabular-nums}.bks small{font-size:11px;color:var(--mut)}.bks .rj b{color:var(--rd)}
+.r2{display:flex;gap:8px}.r2 button{margin:0 0 4px}
+.seg{display:flex;gap:6px;margin:6px 0;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:6px 0;z-index:2}.seg button{margin:0;background:var(--card);color:var(--tx);border:1px solid var(--bd);padding:9px 4px;font-size:14px}.seg button.a{background:var(--ac);color:#fff;border-color:var(--ac)}
+.fch{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}.fch::-webkit-scrollbar{display:none}.fch button{flex:none;width:auto;margin:0;padding:6px 12px;font-size:13px;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:99px}.fch button.a{background:var(--ac);color:#fff;border-color:var(--ac)}
+.bg{margin-top:10px;border:1px solid var(--bd);border-radius:14px;overflow:hidden}.bgh{display:flex;justify-content:space-between;align-items:center;gap:8px;background:rgba(15,123,79,.08);padding:8px 12px;font-size:13px}.bgh span{color:var(--mut)}
+.bz2{display:flex;align-items:center;gap:10px;padding:10px 12px;border-top:1px solid var(--bd)}.bz2 .bi{flex:1;min-width:0}
+.rjx{background:rgba(192,57,43,.05)}.st{text-decoration:line-through;color:var(--mut)}.ba2 small{font-size:11px;color:var(--rd)}.rjt b{color:var(--mut);text-decoration:line-through}
+.wn{display:inline-block;font-size:11px;font-weight:700;background:#fff4d6;color:#8a5a00;border-radius:99px;padding:1px 8px;margin-left:4px}.pb{display:flex;flex-direction:column;gap:6px;flex:none}.pb .x{margin:0}
+.tbx{margin-top:8px;border:1px solid var(--bd);border-radius:12px;overflow:hidden}.tg+.tg{border-top:1px solid var(--bd)}
+.tgh{display:flex;justify-content:space-between;align-items:center;background:rgba(15,123,79,.08);padding:4px 10px;font-size:12px;color:var(--mut)}.tgh b{color:var(--tx)}
+.tr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;padding:5px 8px;border-top:1px solid var(--bd);font-size:13px}.tgh+.tr{border-top:0}.tr.adm{grid-template-columns:auto minmax(0,1fr) auto auto}
+.tt{overflow-wrap:anywhere;line-height:1.3}.tt small{display:block;color:var(--rd);font-size:11.5px}
+.by{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--mut);max-width:96px}.by i{font-style:normal;flex:none;width:22px;height:22px;border-radius:50%;background:var(--ac);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}.by u{text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tr>b{font-variant-numeric:tabular-nums;white-space:nowrap}.tr.rj{background:rgba(192,57,43,.04)}.tr.rj>b{text-decoration:line-through;color:var(--mut)}
+.dx{padding:2px 7px;margin:0;font-size:11px;width:auto}
+.seg2{display:flex;gap:6px;margin:8px 0}.seg2 button{margin:0;background:var(--card);color:var(--tx);border:1px solid var(--bd);padding:8px 4px;font-size:13px}.seg2 button.a{background:var(--ac);color:#fff;border-color:var(--ac)}
+.by u{display:none}@media(min-width:560px){.by u{display:inline}}
+.tr.pn{background:rgba(245,158,11,.07)}.tr.pn>b{color:#8a5a00}
 </style></head><body><div class="w" id="app"></div><div class="cp">© Md. Hafizur Rahman</div>
 <script>
 // ===== CONFIG: paste your Firebase values here =====
@@ -138,8 +156,8 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const f=n=>Math.round(n*100)/100,uid=()=>Date.now()+Math.random();
 const lget=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},lset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const clean=s=>String(s).replace(/[.$#\[\]\/]/g,"").trim();
-const norm=d=>Object.assign({name:"Our Mess",mem:[],meals:{},bz:[],dp:[],cm:{},rent:{},net:{},dict:{}},d);
-let S=null,PD=[],sess=lget("mhs"),idt=null,exp=0,MEM=false,tab="m",date=today(),mon=today().slice(0,7),lk=null,tmr=null;
+const norm=d=>Object.assign({name:"Our Mess",mem:[],meals:{},bz:[],dp:[],cm:{},rent:{},net:{},dict:{},rj:[]},d);
+let S=null,PD=[],RJ=[],bzv=null,bzf="",bzAdd=false,BUSY=new Set(),sess=lget("mhs"),idt=null,exp=0,MEM=false,tab="m",date=today(),mon=today().slice(0,7),lk=null,tmr=null;
 const AUTH="https://identitytoolkit.googleapis.com/v1/accounts:";
 async function post(url,body,form){const r=await fetch(url,{method:"POST",headers:{"Content-Type":form?"application/x-www-form-urlencoded":"application/json"},body:form?body:JSON.stringify(body)});const j=await r.json();if(j.error)throw new Error(j.error.message||j.error);return j}
 async function login(email,pw,create){const j=await post(AUTH+(create?"signUp":"signInWithPassword")+"?key="+CFG.key,{email,password:pw,returnSecureToken:true});sess={rt:j.refreshToken,uid:j.localId,email};idt=j.idToken;exp=Date.now()+3.4e6;lset("mhs",sess)}
@@ -148,7 +166,11 @@ async function tok(){if(idt&&Date.now()<exp)return idt;const j=await post("https
 async function db(m,p,b,q){const r=await fetch(`${CFG.db}/${p}.json?auth=${await tok()}${q||""}`,{method:m,body:b===undefined?undefined:JSON.stringify(b)});if(!r.ok)throw new Error("DB "+r.status);return r.json()}
 const setSt=t=>{const e=$("st");if(e)e.textContent=t};
 const save=()=>{lset("mh3",S);clearTimeout(tmr);setSt("Saving…");tmr=setTimeout(async()=>{try{await db("PUT","mess/"+sess.uid+"/data",S);setSt("☁️ Saved");autoSnap()}catch(e){setSt("⚠️ Not saved: "+e.message)}},700)};
-const loadPend=async()=>{const o=await db("GET","mess/"+sess.uid+"/pending")||{},old=Date.now()-45*864e5;PD=[];for(const k of Object.keys(o)){const v=o[k];if(v.s){if((v.at||0)<old)db("DELETE","mess/"+sess.uid+"/pending/"+k).catch(()=>{})}else PD.push(Object.assign({k},v))}};
+const loadPend=async()=>{const o=await db("GET","mess/"+sess.uid+"/pending")||{},oa=Date.now()-45*864e5;PD=[];S.rj=S.rj||[];let ch=false;
+for(const k of Object.keys(o)){const v=o[k],del=()=>db("DELETE","mess/"+sess.uid+"/pending/"+k).catch(()=>{});
+if(v.s=="rejected"){if(!S.rj.some(x=>x.pk===k)){S.rj.push({id:uid(),pk:k,d:String(v.d),a:+v.a,n:v.n||"",b:v.u,why:v.why||"",at:v.at||Date.now()});ch=true}if((v.at||0)<oa)del()}
+else if(v.s){if((v.at||0)<oa)del()}else PD.push(Object.assign({k},v))}
+if(ch)save()};
 async function cleanReq(x){try{if(x.pk){await db("DELETE","mess/"+sess.uid+"/pending/"+x.pk);return}
 const o=await db("GET","mess/"+sess.uid+"/pending")||{};for(const k in o){const v=o[k];if(v.s=="approved"&&v.u==x.b&&String(v.d)==String(x.d)&&+v.a==+x.a&&(v.n||"")==(x.n||""))await db("DELETE","mess/"+sess.uid+"/pending/"+k)}}catch(e){}}
 const memLink=m=>{const o=location.origin,root=/^\/(index\.html)?$/.test(location.pathname);return CFG.mess&&sess&&CFG.mess===sess.uid&&root&&o.startsWith("http")?o+"/"+encodeURIComponent(m):location.href.split("#")[0]+"#v="+sess.uid+"~"+encodeURIComponent(m)};
@@ -270,11 +292,26 @@ try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.s
 const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=name;document.body.appendChild(a);a.click();a.remove();toast("Image downloaded. Send on WhatsApp.","#0f7b4f")},"image/png")}
 function unkCard(){const u=rankData().unk;if(!u.length)return "";window.__unk=u.map(x=>x[0]);const o=Object.keys(FG).map(k=>`<option value="${k}">${FG[k][1]} ${FG[k][0]}</option>`).join("");
 return `<div class="c"><b>🔎 Items I could not recognize (${u.length})</b><p class="m">Choose a category once and it is remembered for all future bazar.</p>${u.map((x,i)=>`<div class="r"><span>${esc(x[0])} <span class="m">×${x[1]}</span></span><select class="uk" data-uk="${i}"><option value="">Choose…</option>${o}</select></div>`).join("")}</div>`}
+const wk=d=>new Date(d+"T00:00:00").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"});
+const MC=["#0f7b4f","#2563eb","#d97706","#7c3aed","#db2777","#0891b2","#65a30d","#ea580c"],mcol=n=>{const i=(S.mem||[]).indexOf(n);return MC[(i<0?(S.mem||[]).length:i)%MC.length]};
+function trRow(x,adm,rj){const w=x.b,ini=w?esc(String(w).trim().charAt(0)):"?",col=w?mcol(w):"#94a3b8";
+return `<div class="tr${adm?" adm":""}${rj===true?" rj":rj==="p"?" pn":""}"><span class="by" title="${esc(w||"Other")}"><i style="background:${col}">${ini}</i><u>${esc(w||"Other")}</u></span><span class="tt">${esc(x.n||"Bazar")}${rj===true&&x.why?`<small>Reason: ${esc(x.why)}</small>`:""}</span><b>৳${f(+x.a)}</b>${adm?(rj?`<button class="x d dx" data-rd="${x.id}" title="Delete">✕</button>`:`<button class="x d dx" data-x="b${x.id}" title="Delete">✕</button>`):""}</div>`}
+function grp(a,adm,rj){const s=a.slice().sort((p,q)=>String(q.d).localeCompare(String(p.d))),days=[...new Set(s.map(x=>String(x.d)))];
+return `<div class="tbx">`+days.map(d=>{const it=s.filter(x=>String(x.d)===d);return `<div class="tg"><div class="tgh"><b>${wk(d)}</b><span>${rj===true?it.length+" rejected":rj==="p"?it.length+" pending":"৳"+f(it.reduce((q,x)=>q+x.a,0))}</span></div>`+it.map(x=>trRow(x,adm,rj)).join("")+`</div>`}).join("")+`</div>`}
 function bzList(a,adm){if(!a.length)return '<p class="m">Nothing yet</p>';
 const tot={};a.forEach(x=>{const k=x.b||"Other";tot[k]=(tot[k]||0)+x.a});
-const mn=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-const sum=Object.keys(tot).map(k=>`<span class="pc"><i>${esc(k.trim().charAt(0))}</i>${esc(k)} <b>৳${f(tot[k])}</b></span>`).join("");
-return `<div class="pcs">${sum}</div>`+a.map(x=>{const d=String(x.d);return `<div class="bz"><div class="db"><b>${d.slice(8)}</b><span>${mn[+d.slice(5,7)-1]||""}</span></div><div class="bi"><div class="bt">${esc(x.n||"Bazar")}</div><div class="bw">${x.b?`<i>${esc(x.b.trim().charAt(0))}</i>${esc(x.b)}`:"<em>Other</em>"}</div></div><div class="ba2"><b>৳${f(x.a)}</b>${adm?`<button class="x d" data-x="b${x.id}">Delete</button>`:""}</div></div>`}).join("")+`<div class="bt2"><span>Total Bazar</span><b>৳${f(a.reduce((q,x)=>q+x.a,0))}</b></div>`}
+const sum=Object.keys(tot).map(k=>`<span class="pc"><i style="background:${k=="Other"?"#94a3b8":mcol(k)}">${esc(k.trim().charAt(0))}</i>${esc(k)} <b>৳${f(tot[k])}</b></span>`).join("");
+return `<div class="pcs">${sum}</div>`+grp(a,adm,false)+`<div class="bt2"><span>Total Bazar · ${a.length} entries</span><b>৳${f(a.reduce((q,x)=>q+x.a,0))}</b></div>`}
+function pdList(a){if(window.__pendOK===false)return '<p class="m">The pending list is not available yet. Ask the admin to update the Firebase rules.</p>';if(!a.length)return '<p class="m">No pending bazar. 🎉</p>';
+return '<p class="m">Waiting for the admin. Not counted yet.</p>'+grp(a.map(x=>Object.assign({},x,{b:x.u,id:x.k})),false,"p")+`<div class="bt2"><span>Pending total (not counted yet)</span><b>৳${f(a.reduce((q,x)=>q+(+x.a),0))}</b></div>`}
+async function loadMemPend(id){try{const o=await db("GET","mess/"+id+"/pending")||{};window.__pend=Object.keys(o).filter(k=>!o[k].s).map(k=>Object.assign({k},o[k]));window.__pendOK=true}catch(e){window.__pend=[];window.__pendOK=false}}
+function bzCard(u){const bz=S.bz.filter(x=>x.d.startsWith(mon)),rm=(S.rj||[]).filter(x=>String(x.d).startsWith(mon)),pd=(window.__pend||[]).filter(x=>String(x.d).startsWith(mon)),v=window.mbv||"a";
+return `<div class="c"><b>🧾 This month's bazar</b><div class="seg2"><button data-mv="a" class="${v=="a"?"a":""}">Approved (${bz.length})</button><button data-mv="p" class="${v=="p"?"a":""}">Pending (${window.__pendOK===false?"?":pd.length})</button><button data-mv="r" class="${v=="r"?"a":""}">Rejected (${rm.length})</button></div>${v=="r"?rjList(rm,false):v=="p"?pdList(pd):bzList(bz,false)}</div>`}
+function bindBzc(id,u){const el=$("bzc");if(!el)return;el.querySelectorAll("[data-mv]").forEach(b=>b.onclick=()=>{window.mbv=b.dataset.mv;el.innerHTML=bzCard(u);bindBzc(id,u)})}
+function rjList(a,adm){if(!a.length)return '<p class="m">No rejected bazar this month.</p>';
+return grp(a,adm,true)+`<div class="bt2 rjt"><span>Rejected total (not counted)</span><b>৳${f(a.reduce((q,x)=>q+(+x.a),0))}</b></div>`}
+function pendRow(x){const same=(z,y)=>String(z.d)===String(y.d)&&+z.a===+y.a&&(z.n||"")===(y.n||""),dA=S.bz.some(z=>z.b===x.u&&same(z,x)),dP=PD.some(z=>z.k!==x.k&&z.u===x.u&&same(z,x));
+return `<div class="pd"><div class="r"><span><b>${esc(x.u)}</b> · ${esc(String(x.d).slice(5))}<br>${esc(x.n||"No note")}<br><b>৳${f(+x.a)}</b>${dA?' <span class="wn">⚠ Already added</span>':dP?' <span class="wn">⚠ Duplicate request</span>':""}</span><span class="pb"><button class="x" data-ok="${x.k}">✓ Approve</button><button class="x d" data-no="${x.k}">✗ Reject</button></span></div><input class="rs" data-rs="${x.k}" placeholder="Reason if rejecting (optional)"></div>`}
 function cardCanvas(){const R=calc(),rows=R.rows.slice();if(R.oth>0)rows.push({m:"Other",meals:0,bz:R.oth,mc:0,cost:0,bal:0,o:1});
 const W=1760,M=56,IN=W-2*M,RH=112,T0=810,H=T0+130+(rows.length+1)*RH+250,c=document.createElement("canvas");c.width=W;c.height=H;
 const x=c.getContext("2d"),ff='"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif',G="#0f7b4f",RD="#c0392b",pal=["#0f7b4f","#2563eb","#d97706","#7c3aed","#db2777","#0891b2","#65a30d","#ea580c"];
@@ -348,9 +385,14 @@ const nav=`<nav class="nav">${T.map(x=>`<button data-t="${x[0]}" class="${tab==x
 let h=`<div class="top"><div class="tl"><div class="nm">${esc(S.name)}</div><div class="m" id="st">☁️</div></div><div class="act"><button class="x" id="cd" title="Statement card">📸</button><button class="x" id="nt">🔔</button><button class="x" id="lo">Logout</button></div></div><div class="mb"><input type="month" id="mo" value="${mon}"></div><div class="stats"><div class="sc"><span>Total Bazar</span><b>৳${f(R0.tb)}</b></div><div class="sc"><span>Total Meals</span><b>${f(R0.tm)}</b></div><div class="sc"><span>Meal Rate</span><b>৳${f(R0.rate)}</b></div></div>`;
 if(tab=="m"){const dm=S.meals[date]||{},tot=S.mem.reduce((a,m)=>a+(dm[m]||0),0);
 h+=`<div class="c"><input type="date" id="dt" value="${date}"><div class="m">Total meals this day: <b>${f(tot)}</b></div>${S.mem.map((m,i)=>`<div class="r"><span>${esc(m)}</span><div class="q"><button data-i="${i}" data-d="-1">−</button><b>${f(dm[m]||0)}</b><button data-i="${i}" data-d="1">+</button></div></div>`).join("")}</div><div class="c"><input id="nm" placeholder="New member name"><button class="g" id="am">Add member</button></div>`}
-if(tab=="b"){const l=S.bz.filter(x=>x.d.startsWith(mon)).sort((a,b)=>b.d.localeCompare(a.d));
-h+=`<div class="c"><div class="r"><b>Bazar sent by members</b><button class="x" id="rf">Refresh</button></div>${PD.map(x=>`<div class="pd"><div class="r"><span>${esc(x.u)}: ${esc(String(x.d).slice(5))} ${esc(x.n||"")}<br><b>৳${f(+x.a)}</b></span><span><button class="x" data-ok="${x.k}">✓ Approve</button><button class="x d" data-no="${x.k}">✗ Reject</button></span></div><input class="rs" data-rs="${x.k}" placeholder="Reason if rejecting (optional)"></div>`).join("")||'<p class="m">Nothing new</p>'}</div>
-<div class="c"><input type="date" id="dt" value="${date}"><input id="ba" type="number" inputmode="decimal" placeholder="Bazar amount ৳"><select id="bb"><option value="">Who did the bazar?</option>${S.mem.map(m=>`<option>${esc(m)}</option>`).join("")}</select><input id="bn" placeholder="What was bought"><button id="ab">Add bazar</button></div><div class="c"><b>Bazar · ${mon}</b>${bzList(l,true)}</div>`}
+if(tab=="b"){const ap=S.bz.filter(x=>x.d.startsWith(mon)),rj=(S.rj||[]).filter(x=>String(x.d).startsWith(mon)),V=bzv||(PD.length?"p":"a"),fl=a=>bzf?a.filter(x=>(x.b||x.u||"")===bzf):a,at=ap.reduce((q,x)=>q+x.a,0);
+const chips=`<div class="fch"><button data-f="" class="${bzf?"":"a"}">All</button>${S.mem.map(m=>`<button data-f="${esc(m)}" class="${bzf===m?"a":""}">${esc(m)}</button>`).join("")}</div>`;
+const body=V=="p"?(PD.length?PD.map(pendRow).join(""):'<p class="m">No pending requests 🎉</p>'):V=="a"?chips+bzList(fl(ap),true):chips+rjList(fl(rj),true);
+h+=`<div class="bks"><div><span>Approved</span><b>৳${f(at)}</b><small>${ap.length} entries</small></div><div><span>Pending</span><b>${PD.length}</b><small>waiting</small></div><div class="rj"><span>Rejected</span><b>${rj.length}</b><small>not counted</small></div></div>
+<div class="r2"><button class="g" id="ba1">${bzAdd?"✕ Close":"➕ Add bazar"}</button><button class="g" id="rf">⟳ Refresh</button></div>
+${bzAdd?`<div class="c"><input type="date" id="dt" value="${date}"><input id="ba" type="number" inputmode="decimal" placeholder="Bazar amount ৳"><select id="bb"><option value="">Who did the bazar?</option>${S.mem.map(m=>`<option>${esc(m)}</option>`).join("")}</select><input id="bn" placeholder="What was bought"><button id="ab">Add bazar</button></div>`:""}
+<div class="seg"><button data-v="p" class="${V=="p"?"a":""}">Pending${PD.length?" ("+PD.length+")":""}</button><button data-v="a" class="${V=="a"?"a":""}">Approved (${ap.length})</button><button data-v="r" class="${V=="r"?"a":""}">Rejected (${rj.length})</button></div>
+<div class="c">${body}</div>`}
 if(tab=="s"){const r=calc();if(lk)h+=shareCard(lk.t);h+='<button id="cd2">📸 Send month-end statement card on WhatsApp</button>';
 h+=`<div class="c"><label class="fl">House rent (split equally)</label><input id="fr" type="number" inputmode="decimal" placeholder="House rent ৳" value="${(S.rent&&S.rent[mon])||""}"><label class="fl">Internet bill (split equally)</label><input id="fi" type="number" inputmode="decimal" placeholder="Internet bill ৳" value="${(S.net&&S.net[mon])||""}"><label class="fl">Common cost: maid, gas, etc. (split equally)</label><input id="cm" type="number" inputmode="decimal" placeholder="Common cost ৳" value="${S.cm[mon]||""}"><label class="fl">Your WhatsApp number (members can notify you here)</label><input id="ph" placeholder="Your WhatsApp number (members can notify you)" value="${esc(S.ph||"")}"></div>
 <div class="c"><b>Shared expenses (split equally)</b><div class="r"><span>House rent</span><b>৳${f(r.trn)}<span class="m"> · ৳${f(r.rn)} each</span></b></div><div class="r"><span>Internet bill</span><b>৳${f(r.tnt)}<span class="m"> · ৳${f(r.nt)} each</span></b></div><div class="r"><span>Common cost</span><b>৳${f(r.tcm)}<span class="m"> · ৳${f(r.cm)} each</span></b></div></div>
@@ -361,17 +403,30 @@ $("lo").onclick=()=>{sess=null;idt=null;lset("mhs",null);lset("mh3",null);S=null
 const dt=$("dt");if(dt)dt.onchange=()=>{if(dt.value){date=dt.value;mon=date.slice(0,7);draw()}};
 A.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const m=S.mem[+b.dataset.i],d=S.meals[date]=S.meals[date]||{};d[m]=Math.max(0,(d[m]||0)+ +b.dataset.d);save();const y=scrollY;draw();scrollTo(0,y)});
 A.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{const k=b.dataset.x,id=+k.slice(1);if(b.dataset.s!="1"){b.dataset.s="1";b.textContent="Sure?";return}if(k[0]=="b"){const gone=S.bz.find(x=>x.id==id);S.bz=S.bz.filter(x=>x.id!=id);if(gone)cleanReq(gone)}else S.dp=S.dp.filter(x=>x.id!=id);save();draw()});
-A.querySelectorAll("[data-ok]").forEach(b=>b.onclick=async()=>{const p=PD.find(x=>x.k==b.dataset.ok);try{await db("PATCH","mess/"+sess.uid+"/pending/"+p.k,{s:"approved",at:Date.now()})}catch(e){return toast("Could not approve: "+e.message)}S.bz.push({id:uid(),d:String(p.d),a:+p.a,n:p.n||"",b:p.u,pk:p.k});save();PD=PD.filter(x=>x!=p);draw()});
-A.querySelectorAll("[data-no]").forEach(b=>b.onclick=async()=>{const k=b.dataset.no,w=(A.querySelector('[data-rs="'+k+'"]')||{value:""}).value.trim();try{await db("PATCH","mess/"+sess.uid+"/pending/"+k,{s:"rejected",at:Date.now(),why:w})}catch(e){return toast("Could not reject: "+e.message)}PD=PD.filter(x=>x.k!=k);draw()});
+A.querySelectorAll("[data-ok]").forEach(b=>b.onclick=async()=>{const k=b.dataset.ok;if(BUSY.has(k))return;BUSY.add(k);b.disabled=true;const nb=A.querySelector('[data-no="'+k+'"]');if(nb)nb.disabled=true;
+try{const p=PD.find(x=>x.k==k);if(!p)throw new Error("Request not found");const cur=await db("GET","mess/"+sess.uid+"/pending/"+k);if(!cur||cur.s){PD=PD.filter(x=>x.k!=k);draw();return toast("This request was already decided")}
+await db("PATCH","mess/"+sess.uid+"/pending/"+k,{s:"approved",at:Date.now()});if(!S.bz.some(x=>x.pk===k))S.bz.push({id:uid(),d:String(p.d),a:+p.a,n:p.n||"",b:p.u,pk:k});save();PD=PD.filter(x=>x.k!=k);draw()}
+catch(e){toast("Could not approve: "+e.message);b.disabled=false;if(nb)nb.disabled=false}finally{BUSY.delete(k)}});
+A.querySelectorAll("[data-no]").forEach(b=>b.onclick=async()=>{const k=b.dataset.no;if(BUSY.has(k))return;BUSY.add(k);b.disabled=true;const ab=A.querySelector('[data-ok="'+k+'"]');if(ab)ab.disabled=true;const w=(A.querySelector('[data-rs="'+k+'"]')||{value:""}).value.trim();
+try{const p=PD.find(x=>x.k==k);if(!p)throw new Error("Request not found");const cur=await db("GET","mess/"+sess.uid+"/pending/"+k);if(!cur||cur.s){PD=PD.filter(x=>x.k!=k);draw();return toast("This request was already decided")}
+const at=Date.now();await db("PATCH","mess/"+sess.uid+"/pending/"+k,{s:"rejected",at,why:w});S.rj=S.rj||[];if(!S.rj.some(x=>x.pk===k))S.rj.push({id:uid(),pk:k,d:String(p.d),a:+p.a,n:p.n||"",b:p.u,why:w,at});save();PD=PD.filter(x=>x.k!=k);bzv="r";draw()}
+catch(e){toast("Could not reject: "+e.message);b.disabled=false;if(ab)ab.disabled=false}finally{BUSY.delete(k)}});
+A.querySelectorAll("[data-rd]").forEach(b=>b.onclick=async()=>{const e=(S.rj||[]).find(x=>x.id==+b.dataset.rd);if(!e)return;if(b.dataset.s!="1"){b.dataset.s="1";b.textContent="Sure?";return}if(e.pk)try{await db("DELETE","mess/"+sess.uid+"/pending/"+e.pk)}catch(err){return toast("Could not delete: "+err.message)}S.rj=S.rj.filter(x=>x.id!=e.id);save();draw()});
+A.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{bzv=b.dataset.v;bzf="";window.bzLim=15;draw()});
+A.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{bzf=b.dataset.f;window.bzLim=15;draw()});
+if($("ba1"))$("ba1").onclick=()=>{bzAdd=!bzAdd;draw()};
 A.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{const m=b.dataset.l;lk={t:`${S.name}: ${m}, View your meals and statement here:\n${memLink(m)}`};draw();scrollTo(0,0)});
 if($("cp"))$("cp").onclick=()=>cpy("sc","cp");
 if($("cl"))$("cl").onclick=()=>{lk=null;draw()};
 if($("rf"))$("rf").onclick=async()=>{try{await loadPend();draw()}catch(e){toast(e.message)}};
 A.querySelectorAll("[data-uk]").forEach(sel=>sel.onchange=()=>{const k=(window.__unk||[])[+sel.dataset.uk];if(!k||!sel.value)return;S.dict=S.dict||{};S.dict[k]=sel.value;save();draw()});
 if($("am"))$("am").onclick=()=>{const n=clean($("nm").value);if(n&&!S.mem.includes(n)){S.mem.push(n);save();draw()}};
-if($("ab"))$("ab").onclick=()=>{const a=+$("ba").value;if(!$("bb").value)return alert("Select who did the bazar");if(a>0){S.bz.push({id:uid(),d:date,a,n:$("bn").value.trim(),b:$("bb").value});save();draw()}};
+if($("ab"))$("ab").onclick=()=>{const btn=$("ab"),a=+$("ba").value,who=$("bb").value,n=$("bn").value.trim();if(!who)return alert("Select who did the bazar");if(!(a>0))return;
+const sig=[date,a,n,who].join("|");if(window.lastAdd&&window.lastAdd.s===sig&&Date.now()-window.lastAdd.t<8000)return toast("Already added");
+if(S.bz.some(x=>x.d===date&&+x.a===a&&(x.n||"")===n&&x.b===who)&&btn.dataset.c!="1"){btn.dataset.c="1";btn.textContent="Same bazar exists. Tap again to add";return}
+window.lastAdd={s:sig,t:Date.now()};btn.disabled=true;S.bz.push({id:uid(),d:date,a,n,b:who});save();bzAdd=false;bzv="a";draw()};
 if($("ad"))$("ad").onclick=()=>{const a=+$("da").value;if(a>0){S.dp.push({id:uid(),d:date,m:$("dm").value,a});save();draw()}};
-if($("mo"))$("mo").onchange=e=>{if(e.target.value){mon=e.target.value;draw()}};
+if($("mo"))$("mo").onchange=e=>{if(e.target.value){mon=e.target.value;window.bzLim=15;draw()}};
 if($("cm"))$("cm").onchange=e=>{S.cm[mon]=+e.target.value||0;save();draw()};
 if($("fr"))$("fr").onchange=e=>{S.rent=S.rent||{};S.rent[mon]=+e.target.value||0;save();draw()};
 if($("fi"))$("fi").onchange=e=>{S.net=S.net||{};S.net[mon]=+e.target.value||0;save();draw()};
@@ -405,8 +460,8 @@ const o=document.createElement("div");o.id="dp";o.className="dpo";
 o.innerHTML=`<div class="dps" role="dialog" aria-modal="true"><div class="dph"><b>${dt}</b><button class="x d" id="dpx" aria-label="Close">✕</button></div><div class="dg"><div><span>Your meals</span><b>${f(x.me)}</b></div><div><span>Your bazar</span><b>${m2(x.bt)}</b></div></div><div class="dpl"><b>🛒 Bazar details</b>${x.items.length?x.items.map(i=>`<div class="r"><span>${esc(i.n||"Bazar")}</span><b>${m2(i.a)}</b></div>`).join("")+`<div class="bt2"><span>Total</span><b>${m2(x.bt)}</b></div>`:'<p class="m">You did no bazar on this day.</p>'}</div></div>`;
 const kd=e=>{if(e.key=="Escape")close()},close=()=>{o.remove();document.removeEventListener("keydown",kd)};
 o.onclick=e=>{if(e.target===o)close()};document.addEventListener("keydown",kd);document.body.appendChild(o);$("dpx").onclick=close;$("dpx").focus()}
-async function load(id,u){const d=await db("GET","mess/"+id+"/data");if(!d)return A.innerHTML="<p class='n'>Mess not found</p>";S=norm(d);const cn=S.mem.find(x=>String(x).toLowerCase()===u.toLowerCase())||u;member(id,cn)}
-function member(id,u){window.mid=id;window.mu=u;if(!window.mp)window.mp=setInterval(()=>reqs(window.mid,window.mu,true),30000);const R=calc(),r=R.rows.find(x=>x.m==u);if(!r)return A.innerHTML=`<div class="c"><b class="n">${esc(u)} is not a member of this mess</b></div>`;
+async function load(id,u){const d=await db("GET","mess/"+id+"/data");if(!d)return A.innerHTML="<p class='n'>Mess not found</p>";S=norm(d);await loadMemPend(id);const cn=S.mem.find(x=>String(x).toLowerCase()===u.toLowerCase())||u;member(id,cn)}
+function member(id,u){window.mid=id;window.mu=u;if(!window.mp)window.mp=setInterval(async()=>{try{if($("dp"))return;const ae=document.activeElement,ba=$("ba"),bn=$("bn");if(!(ae&&ae.matches("input,textarea,select"))&&ba&&!ba.value&&bn&&!bn.value){const y=scrollY;await load(window.mid,window.mu);scrollTo(0,y)}else{await loadMemPend(window.mid);const el=$("bzc");if(el){el.innerHTML=bzCard(window.mu);bindBzc(window.mid,window.mu)}reqs(window.mid,window.mu,true)}}catch(e){}},30000);const R=calc(),r=R.rows.find(x=>x.m==u);if(!r)return A.innerHTML=`<div class="c"><b class="n">${esc(u)} is not a member of this mess</b></div>`;
 const ml=Object.keys(S.meals).filter(d=>d.startsWith(mon)&&S.meals[d][u]>0).sort(),bz=S.bz.filter(x=>x.d.startsWith(mon)).sort((a,b)=>b.d.localeCompare(a.d)),neg=r.bal<0;
 A.innerHTML=`<div class="hero"><div class="av">${esc(u.trim().charAt(0).toUpperCase())}</div><div><div class="nm">${esc(u)}</div><div class="m2">${esc(S.name)}</div></div><button class="x" id="mn" title="Notifications">🔔</button><button class="x" id="rf" title="Refresh">⟳</button></div>
 <div class="mb"><input type="month" id="mo" value="${mon}"></div>
@@ -427,13 +482,16 @@ window.__days=DAYS;
 return `<div class="c cal"><div class="ch"><b>🍽️ Your Meals &amp; Bazar</b><span class="rqa"><span class="bd2 approved">${f(r.meals)} meals</span><span class="bd2 blue">${m2(r.bz)} bazar</span></span></div><div class="cs"><div><b>${f(r.meals)}</b><span>Total meals</span></div><div><b>${days}</b><span>Days with meals</span></div><div><b>${days?f(r.meals/days):0}</b><span>Avg per day</span></div></div><div class="cw">${["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(w=>`<span>${w}</span>`).join("")}</div><div class="cg">${cells}</div><div class="m lg"><span class="lgd g"></span>Meals <span class="lgd b"></span>Your bazar (৳) · tap a date for details</div></div>`})()}
 <div class="c"><b>🛒 Report Bazar</b><input type="date" id="bd" value="${today()}"><input id="ba" type="number" inputmode="decimal" placeholder="Cost ৳"><input id="bn" placeholder="What was bought"><button id="bs">Send to admin</button><div id="so"></div><p class="m">The admin will verify and add it.</p></div>
 <div id="rq"></div>
-<div class="c"><b>🧾 This month's bazar</b>${bzList(bz,false)}</div>
+<div id="bzc">${bzCard(u)}</div>
 ${rankCard(u)}`;
 $("mo").onchange=e=>{if(e.target.value){mon=e.target.value;member(id,u)}};
 $("rf").onclick=()=>load(id,u).catch(e=>toast(e.message));
 $("mn").onclick=async()=>{try{const q=await Notification.requestPermission();toast(q=="granted"?"Notifications enabled":"Notifications off",q=="granted"?"#0f7b4f":null)}catch(e){toast("Not supported in this browser")}};
+bindBzc(id,u);
 A.querySelectorAll(".ce[data-k]").forEach(c=>{c.onclick=()=>dayPop(c.dataset.k);c.onkeydown=e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();dayPop(c.dataset.k)}}});
 reqs(id,u,true);
-$("bs").onclick=async()=>{const a=+$("ba").value;if(!(a>0))return alert("Enter the amount");try{const rec={u,d:$("bd").value||today(),a,n:$("bn").value.trim(),t:Date.now()},j=await db("POST","mess/"+id+"/pending",rec),kk="mhs:"+id+":"+u,L0=lget(kk)||[];L0.unshift({k:j.name,d:rec.d,a,n:rec.n,t:rec.t});lset(kk,L0.slice(0,30));$("ba").value="";$("bn").value="";reqs(id,u,false);$("bs").textContent="Sent ✓";if(S.ph)$("so").innerHTML=`<a class="b" target="_blank" rel="noopener" href="https://wa.me/${wa(S.ph)}?text=${encodeURIComponent("🛒 "+u+" ৳"+a+" reported a bazar expense. Check the app.")}">📲 Notify admin on WhatsApp</a>`}catch(e){toast(e.message)}}}
+$("bs").onclick=async()=>{const btn=$("bs");if(btn.disabled)return;const a=+$("ba").value;if(!(a>0))return alert("Enter the amount");const rec={u,d:$("bd").value||today(),a,n:$("bn").value.trim(),t:Date.now()},kk="mhs:"+id+":"+u,L0=lget(kk)||[];
+if(L0.some(q=>q.d===rec.d&&+q.a===a&&(q.n||"")===rec.n&&Date.now()-q.t<30*60*1000))return toast("You already sent this request. Please wait for the admin.");
+btn.disabled=true;btn.textContent="Sending…";try{const j=await db("POST","mess/"+id+"/pending",rec);L0.unshift({k:j.name,d:rec.d,a,n:rec.n,t:rec.t});lset(kk,L0.slice(0,30));$("ba").value="";$("bn").value="";reqs(id,u,false);btn.textContent="Sent ✓";setTimeout(()=>{btn.disabled=false;btn.textContent="Send to admin"},2500);if(S.ph)$("so").innerHTML=`<a class="b" target="_blank" rel="noopener" href="https://wa.me/${wa(S.ph)}?text=${encodeURIComponent("🛒 "+u+" ৳"+a+" reported a bazar expense. Check the app.")}">📲 Notify admin on WhatsApp</a>`}catch(e){btn.disabled=false;btn.textContent="Send to admin";toast(e.message)}}}
 boot();
 </script></body></html>

@@ -144,6 +144,70 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .seg2{display:flex;gap:6px;margin:8px 0}.seg2 button{margin:0;background:var(--card);color:var(--tx);border:1px solid var(--bd);padding:8px 4px;font-size:13px}.seg2 button.a{background:var(--ac);color:#fff;border-color:var(--ac)}
 .by u{display:none}@media(min-width:560px){.by u{display:inline}}
 .tr.pn{background:rgba(245,158,11,.07)}.tr.pn>b{color:#8a5a00}
+
+/* Professional interface refresh */
+:root{--bg:#f3f6f4;--card:#fff;--tx:#15231b;--mut:#68776e;--ac:#08784b;--bd:#e1e9e3;--rd:#c0392b;--sh:0 8px 28px rgba(20,45,30,.06)}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI","Noto Sans Bengali",sans-serif;background:var(--bg)}
+.w{max-width:900px;padding:20px 18px 28px}
+.top,.hero{border-radius:20px;box-shadow:0 12px 28px rgba(5,75,43,.16)}
+.top{padding:18px 20px}
+.top .nm,.hero .nm{letter-spacing:-.02em}
+.c{border:1px solid var(--bd);border-radius:18px;box-shadow:0 5px 20px rgba(25,50,35,.045);padding:17px}
+.stats{gap:12px;margin:16px 0}
+.sc{border-radius:16px;padding:14px 10px;box-shadow:none;text-align:left}
+.sc span{font-size:12px;font-weight:600;letter-spacing:.02em}
+.sc b{display:block;margin-top:4px;font-size:clamp(17px,3vw,23px);font-variant-numeric:tabular-nums}
+input,select,textarea{border-radius:12px;padding:11px 13px}
+button{border-radius:12px;transition:transform .15s ease,filter .15s ease}
+button:active{transform:translateY(1px)}
+button.g{background:var(--card)}
+.seg{gap:8px;margin:12px 0}
+.seg button{border-radius:12px;padding:11px 8px;font-weight:650}
+.seg button.a{box-shadow:0 4px 12px rgba(8,120,75,.18)}
+.bks{gap:10px;margin:12px 0 14px}
+.bks>div{border-radius:15px;padding:13px 10px;box-shadow:none;text-align:left}
+.bks span{font-weight:650;letter-spacing:.01em}
+.bks b{font-size:20px;margin:3px 0;font-variant-numeric:tabular-nums}
+.r2{gap:10px;margin:12px 0}
+.r2 button{padding:11px 12px;font-weight:650}
+.bazar-tools{display:flex;align-items:center;gap:10px;margin:14px 0 10px}
+.bazar-tools input{margin:0;min-width:0;flex:1;background:var(--bg)}
+.bazar-tools .tool-count{white-space:nowrap;color:var(--mut);font-size:12px;font-weight:650}
+.bazar-overview{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.bazar-overview span{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);font-size:12px;color:var(--mut)}
+.bazar-overview b{color:var(--tx);font-variant-numeric:tabular-nums}
+.tbx{border:0;border-radius:0;overflow:visible;margin-top:8px}
+.tg{background:var(--card);border:1px solid var(--bd);border-radius:15px;overflow:hidden;margin:9px 0}
+.tgh{background:#f0f6f1;padding:10px 13px;font-size:13px}
+.tgh b{font-size:13px}
+.tr{grid-template-columns:minmax(74px, .8fr) minmax(0,2.2fr) auto;gap:10px;padding:11px 13px;font-size:14px;border-top:1px solid #edf1ee}
+.tr.adm{grid-template-columns:minmax(74px,.8fr) minmax(0,2fr) auto auto}
+.tr>b{font-size:14px}
+.by{max-width:unset;min-width:0}
+.by u{display:inline;max-width:90px}
+.by i{width:27px;height:27px}
+.tt{font-size:13px;line-height:1.45}
+.bt2{margin-top:14px;padding:13px 2px 2px;font-size:15px}
+.pcs{gap:7px;margin:12px 0}
+.pc{padding:6px 11px 6px 6px;background:#f0f6f1}
+.pc i{width:25px;height:25px}
+.pd{padding:10px 0}
+.pd .r{align-items:flex-start}
+.pd .r>span:first-child{line-height:1.65}
+.dx{min-width:30px;min-height:30px}
+.fch button{padding:7px 13px;font-weight:600}
+@media(max-width:560px){
+ .w{padding:12px 12px 24px}
+ .top{padding:14px;border-radius:17px}
+ .c{padding:13px;border-radius:16px}
+ .bks{gap:6px}.bks>div{padding:10px 7px}.bks b{font-size:17px}
+ .tr,.tr.adm{grid-template-columns:minmax(62px,.8fr) minmax(0,1.6fr) auto;gap:7px;padding:10px 8px}
+ .tr.adm .dx{grid-column:3;justify-self:end}
+ .by u{display:none}
+ .ba2{gap:2px}
+ .bazar-tools{align-items:stretch;flex-direction:column}
+}
+
 </style></head><body><div class="w" id="app"></div><div class="cp">© Md. Hafizur Rahman</div>
 <script>
 // ===== CONFIG: paste your Firebase values here =====
@@ -297,11 +361,11 @@ const MC=["#0f7b4f","#2563eb","#d97706","#7c3aed","#db2777","#0891b2","#65a30d",
 function trRow(x,adm,rj){const w=x.b,ini=w?esc(String(w).trim().charAt(0)):"?",col=w?mcol(w):"#94a3b8";
 return `<div class="tr${adm?" adm":""}${rj===true?" rj":rj==="p"?" pn":""}"><span class="by" title="${esc(w||"Other")}"><i style="background:${col}">${ini}</i><u>${esc(w||"Other")}</u></span><span class="tt">${esc(x.n||"Bazar")}${rj===true&&x.why?`<small>Reason: ${esc(x.why)}</small>`:""}</span><b>৳${f(+x.a)}</b>${adm?(rj?`<button class="x d dx" data-rd="${x.id}" title="Delete">✕</button>`:`<button class="x d dx" data-x="b${x.id}" title="Delete">✕</button>`):""}</div>`}
 function grp(a,adm,rj){const s=a.slice().sort((p,q)=>String(q.d).localeCompare(String(p.d))),days=[...new Set(s.map(x=>String(x.d)))];
-return `<div class="tbx">`+days.map(d=>{const it=s.filter(x=>String(x.d)===d);return `<div class="tg"><div class="tgh"><b>${wk(d)}</b><span>${rj===true?it.length+" rejected":rj==="p"?it.length+" pending":"৳"+f(it.reduce((q,x)=>q+x.a,0))}</span></div>`+it.map(x=>trRow(x,adm,rj)).join("")+`</div>`}).join("")+`</div>`}
+return `<div class="tbx">`+days.map(d=>{const it=s.filter(x=>String(x.d)===d),search=[d,...it.map(x=>[x.n,x.b,x.u,x.a].join(" "))].join(" ").toLowerCase();return `<div class="tg" data-bazar-group data-search="${esc(search)}"><div class="tgh"><b>📅 ${wk(d)}</b><span>${rj===true?it.length+" rejected":rj==="p"?it.length+" pending":"৳"+f(it.reduce((q,x)=>q+x.a,0))+" · "+it.length+" entries"}</span></div>`+it.map(x=>trRow(x,adm,rj)).join("")+`</div>`}).join("")+`</div>`}
 function bzList(a,adm){if(!a.length)return '<p class="m">Nothing yet</p>';
 const tot={};a.forEach(x=>{const k=x.b||"Other";tot[k]=(tot[k]||0)+x.a});
 const sum=Object.keys(tot).map(k=>`<span class="pc"><i style="background:${k=="Other"?"#94a3b8":mcol(k)}">${esc(k.trim().charAt(0))}</i>${esc(k)} <b>৳${f(tot[k])}</b></span>`).join("");
-return `<div class="pcs">${sum}</div>`+grp(a,adm,false)+`<div class="bt2"><span>Total Bazar · ${a.length} entries</span><b>৳${f(a.reduce((q,x)=>q+x.a,0))}</b></div>`}
+return `<div class="bazar-tools"><input id="bazarSearch" type="search" placeholder="🔎 Search item, member or date…" autocomplete="off"><span class="tool-count">${a.length} records</span></div><div class="bazar-overview"><span>Members <b>${Object.keys(tot).length}</b></span><span>Transactions <b>${a.length}</b></span><span>Total spent <b>৳${f(a.reduce((q,x)=>q+x.a,0))}</b></span></div><div class="pcs">${sum}</div>`+grp(a,adm,false)+`<div class="bt2"><span>Total approved bazar · ${a.length} entries</span><b>৳${f(a.reduce((q,x)=>q+x.a,0))}</b></div>`}
 function pdList(a){if(window.__pendOK===false)return '<p class="m">The pending list is not available yet. Ask the admin to update the Firebase rules.</p>';if(!a.length)return '<p class="m">No pending bazar. 🎉</p>';
 return '<p class="m">Waiting for the admin. Not counted yet.</p>'+grp(a.map(x=>Object.assign({},x,{b:x.u,id:x.k})),false,"p")+`<div class="bt2"><span>Pending total (not counted yet)</span><b>৳${f(a.reduce((q,x)=>q+(+x.a),0))}</b></div>`}
 async function loadMemPend(id){try{const o=await db("GET","mess/"+id+"/pending")||{};window.__pend=Object.keys(o).filter(k=>!o[k].s).map(k=>Object.assign({k},o[k]));window.__pendOK=true}catch(e){window.__pend=[];window.__pendOK=false}}
@@ -398,7 +462,7 @@ h+=`<div class="c"><label class="fl">House rent (split equally)</label><input id
 <div class="c"><b>Shared expenses (split equally)</b><div class="r"><span>House rent</span><b>৳${f(r.trn)}<span class="m"> · ৳${f(r.rn)} each</span></b></div><div class="r"><span>Internet bill</span><b>৳${f(r.tnt)}<span class="m"> · ৳${f(r.nt)} each</span></b></div><div class="r"><span>Common cost</span><b>৳${f(r.tcm)}<span class="m"> · ৳${f(r.cm)} each</span></b></div></div>
 <div class="c">${r.rows.map(x=>`<div class="r"><span><b>${esc(x.m)}</b><br><span class="m">${f(x.meals)} meals · Bazar ৳${f(x.bz)} · Cost ৳${f(x.cost)}</span><br><span class="${x.bal<0?"n":"p"}">${x.bal<0?"To pay":"To receive"} ৳${f(Math.abs(x.bal))}</span></span><button class="x" data-l="${esc(x.m)}">Link</button></div>`).join("")}</div><p class="m">A member's link always shows live figures. Send it once.${sess&&CFG.mess===sess.uid?" Short links are on (yoursite/Name).":" Short links are off. Set mess to "+(sess?sess.uid:"")+" in CFG (top of the file) to turn them on."}</p><div class="c"><b>Backup &amp; Restore</b><p class="m">Download a backup file with all members, meals, bazar and bills. To restore, choose that file and tap Restore.</p><button id="bd2">⬇ Download backup file</button><label class="fl">Restore from a backup file</label><input type="file" id="bf" accept=".json,application/json"><button class="g" id="br" disabled>Restore data</button><div id="bl"></div></div><div class="c"><input id="rq" placeholder="Type RESET to delete"><button class="g" id="rs">Delete all data and start over</button></div>`}
 if(tab=="r")h+='<button id="rk2">📸 Share ranking card (image) on WhatsApp</button>'+rankCard(null)+unkCard();A.innerHTML=h+nav;bind()}
-function bind(){A.querySelectorAll("[data-t]").forEach(b=>b.onclick=async()=>{tab=b.dataset.t;lk=null;if(tab=="b")try{await loadPend()}catch(e){}draw()});
+function bind(){const bazarSearch=$("bazarSearch");if(bazarSearch)bazarSearch.oninput=()=>{const q=bazarSearch.value.trim().toLowerCase();let shown=0;A.querySelectorAll("[data-bazar-group]").forEach(g=>{const ok=!q||g.dataset.search.includes(q);g.hidden=!ok;if(ok)shown++});let empty=$("bazarSearchEmpty");if(!shown){if(!empty){empty=document.createElement("p");empty.id="bazarSearchEmpty";empty.className="m";empty.textContent="No bazar entries match your search.";bazarSearch.parentElement.after(empty)}}else if(empty)empty.remove()};A.querySelectorAll("[data-t]").forEach(b=>b.onclick=async()=>{tab=b.dataset.t;lk=null;if(tab=="b")try{await loadPend()}catch(e){}draw()});
 $("lo").onclick=()=>{sess=null;idt=null;lset("mhs",null);lset("mh3",null);S=null;loginUI()};
 const dt=$("dt");if(dt)dt.onchange=()=>{if(dt.value){date=dt.value;mon=date.slice(0,7);draw()}};
 A.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const m=S.mem[+b.dataset.i],d=S.meals[date]=S.meals[date]||{};d[m]=Math.max(0,(d[m]||0)+ +b.dataset.d);save();const y=scrollY;draw();scrollTo(0,y)});
